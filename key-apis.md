@@ -1,6 +1,6 @@
 # jPopulator Key API
 
-The central peace of jPopulator is the Populator interface:
+The central peace of jPopulator is the `Populator` interface:
 
 ```java
 public interface Populator {
@@ -35,7 +35,7 @@ public interface Populator {
 
 You can populate a single instance or a random or fixed number of instances of any Java type. jPopulator will introspect your object type hierarchy, generate an instance for each nested bean and populate it with random data.
 
-jPopulator comes with a default implementation of the Populator interface that you can create using the PopulatorBuilder API :
+jPopulator comes with a default implementation of the `Populator` interface that you can create using the `PopulatorBuilder` API :
 
 ```java
 Populator populator = new PopulatorBuilder().build();
