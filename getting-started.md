@@ -14,7 +14,7 @@ Please follow these instructions :
 
 # Use jPopulator
 
-jPopulator have two dependencies : `commons-beanutils` and `commons-lang`. You have to add these two jars in addition to the `jpopulator-1.0.1.jar` to your application's classpath.
+jPopulator has two dependencies : `commons-beanutils` and `commons-lang`. You have to add these two jars in addition to the `jpopulator-1.0.1.jar` to your application's classpath.
 
 If you use maven, you should add the following dependency to your pom.xml :
 
