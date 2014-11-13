@@ -2,7 +2,7 @@
 
 In this section, you will see how it is possible to control how jPopulator generates random values. Let's consider the following classes :
 
-![](http://benas.github.io/jPopulator/img/person.png)
+![](https://github.com/benas/jPopulator/raw/master/site/person.png)
 
 By default, jPopulator generates random values according to field type. For example, the String field named firstName of the Person class will be set to a random String, say dfrtgyhu, which is completely meaningless since it is generated randomly.
 
