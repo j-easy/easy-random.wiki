@@ -1,5 +1,3 @@
-# jPopulator Key API
-
 The central peace of jPopulator is the `Populator` interface:
 
 ```java
