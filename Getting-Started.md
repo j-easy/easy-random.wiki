@@ -2,7 +2,7 @@
 
 jPopulator requires a Java 1.5+ runtime.
 
-### Build jPopulator
+### Build instructions
 
 To build jPopulator from sources, you need to have git and maven installed and set up.
 
@@ -12,7 +12,7 @@ Please follow these instructions :
 * `$>mvn package`
 * jPopulator core jar file `jpopulator-1.0.1.jar` will be generated in the `target` folder
 
-### Use jPopulator
+### Ho to use jPopulator
 
 jPopulator has two dependencies : `commons-beanutils` and `commons-lang`. You have to add these two jars in addition to the `jpopulator-1.0.1.jar` to your application's classpath.
 
