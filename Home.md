@@ -17,7 +17,7 @@ So if you love Monkey tests, jPopulator will be your best friend!
 
 jPopulator is a java tool that allows you to populate java beans with random data. It can be very useful when your domain model involves many classes, since it populates recursively all the "related" types of a given java bean. Let's see an example, suppose you have the following classes:
 
-![](http://benas.github.io/jPopulator/img/person.png)
+![](https://github.com/benas/jPopulator/raw/master/site/person.png)
 
 If you want to populate a Person bean with jPopulator, you simply write this:
 
