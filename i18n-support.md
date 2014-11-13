@@ -1,3 +1,3 @@
 # I18N Support for random values
 
-jPopulator also supports internationalized values for the built-in randomizers since it loads them from the resource bundle `io/github/benas/jpopulator/data/data.properties`. This means that if your default Locale is xx_YY, you can simply put a `data_xx_YY.properties` in the the package `io/github/benas/jpopulator/data` of your classpath and jPopulator will use it automatically!
+jPopulator supports internationalized values for the built-in randomizers since it loads them from the resource bundle `io/github/benas/jpopulator/data/data.properties`. This means that if your default Locale is xx_YY, you can simply put a `data_xx_YY.properties` in the the package `io/github/benas/jpopulator/data` of your classpath and jPopulator will use it automatically!
