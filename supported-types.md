@@ -1,5 +1,3 @@
-# Supported types
-
 ## Java types
 By default, jPopulator can generate random values for all Java built-in types (primitive and boxed) : int, long, String, Boolean, etc
 
