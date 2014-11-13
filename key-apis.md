@@ -41,5 +41,5 @@ jPopulator comes with a default implementation of the `Populator` interface that
 Populator populator = new PopulatorBuilder().build();
 ```
 
-**Note** : The type of the object to populate must provide a default constructor and a public setter for each field (so that jPopulator can instantiate it and set random values to its fields). If your object is a standard java bean, default constructor and setters would be already defined in your object.
+**Note** : The type of the object to populate must provide a default constructor and a public setter for each field (so that jPopulator can instantiate it and set random values to its fields). If your object is a [standard java bean](http://en.wikipedia.org/wiki/JavaBeans), default constructor and setters would be already defined in your object.
 
