@@ -1,6 +1,6 @@
 * [[Home]] 
 
-* [[Getting Started|getting-started]]
+* [[Getting Started|Getting Started]]
 
 * Documentation
   * [[Key APIs|key-apis]]
