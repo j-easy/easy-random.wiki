@@ -1,5 +1,3 @@
-# Controlling the randomness
-
 In this section, you will see how it is possible to control how jPopulator generates random values. Let's consider the following classes :
 
 ![](https://github.com/benas/jPopulator/raw/master/site/person.png)
