@@ -1,6 +1,6 @@
 ### Prerequisite
 
-jPopulator requires a Java 1.5+ runtime.
+jPopulator requires a Java 1.6+ runtime.
 
 ### Build instructions
 
