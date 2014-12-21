@@ -35,7 +35,7 @@ public interface Populator {
      * @param <T> the actual type of the target java bean
      * @return a list of populated instances of the given type
      */
-    <T> List<T> populateBeans(final Class<T> type, int size, final String... excludedFields);
+    <T> List<T> populateBeans(final Class<T> type, final int size, final String... excludedFields);
 
 }
 ```
