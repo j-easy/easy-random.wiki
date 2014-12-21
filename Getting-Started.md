@@ -9,19 +9,16 @@ To build jPopulator from sources, you need to have git and maven installed and s
 Please follow these instructions :
 
 * `$>git clone https://github.com/benas/jPopulator.git`
-* `$>mvn package`
-* jPopulator core jar file `jpopulator-1.0.1.jar` will be generated in the `target` folder
+* `$>mvn install`
 
-### Ho to use jPopulator
+### Maven usage
 
-jPopulator has two dependencies : `commons-beanutils` and `commons-lang`. You have to add these two jars in addition to the `jpopulator-1.0.1.jar` to your application's classpath.
-
-If you use maven, you should add the following dependency to your pom.xml :
+In order to use jPopulator in your maven based project, add the following dependency to your pom.xml :
 
 ```xml
 <dependency>
     <groupId>io.github.benas</groupId>
     <artifactId>jpopulator</artifactId>
-    <version>1.0.1</version>
+    <version>1.1.0</version>
 </dependency>
 ```
