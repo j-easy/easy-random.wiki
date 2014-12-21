@@ -1,21 +1,21 @@
 # Introduction
 
-Testing applications against random input, also known as [Monkey Tests](http://en.wikipedia.org/wiki/Monkey_test) :monkey_face:, is an essential step to improve their stability and robustness.
+Testing applications against random input, also known as [Monkey Tests](http://en.wikipedia.org/wiki/Monkey_test) :monkey_face:, is an essential step to improve stability and robustness.
 
-There are many use cases where we need to generate random data during tests such as :
+There are many use cases where one may need to generate random data during tests such as :
 * Generating random model to test view rendering in a MVC web application
 * Generating random form input to test form validation
 * etc
 
-Generating random data is a tedious task, especially when the domain model involves many classes. This is where jPopulator comes to play, to help you populating your domain objects easily with random data.
-
-Many production bugs are due to processing of unexpected data and jPopulator can help you to detect these nasty bugs earlier during development/test phases.
+Generating random data is a tedious task, especially when the domain model involves many related classes. This is where jPopulator comes to play, to help you populating your domain objects easily with random data.
 
 So if you love Monkey tests, jPopulator will be your best friend!
 
 # What is jPopulator?
 
-jPopulator is a java tool that allows you to populate java beans with random data. It can be very useful when your domain model involves many classes, since it populates recursively all the "related" types of a given java bean. Let's see an example, suppose you have the following classes:
+jPopulator is a java library that allows you to populate java beans with random data.
+
+Populating a deep type hierarchy by hand is a tedious task and the goal of jPopulator is to make this task hassle-free. Let's see an example, suppose you have the following classes:
 
 ![](https://github.com/benas/jPopulator/raw/master/site/person.png)
 
@@ -58,4 +58,4 @@ person.setGender(Gender.MALE);
 person.setAddress(address);
 ```
 
-As you can see, jPopulator can save you from writing all this bean populating code often written "by hand".
+As you can see, jPopulator can save you from writing all this bean populating code.
