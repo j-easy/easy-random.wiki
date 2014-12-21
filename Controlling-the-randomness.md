@@ -57,4 +57,4 @@ Populator populator = new PopulatorBuilder()
 
 This tells jPopulator to generate random values for the `String` field named `firstName` declared in the `Person` class using the `FirstNameRandomizer`.
 
-jPopulator comes with several built-in randomizers for commom attribures such as first name, last name, email, city, country, etc. These randomizers can be found in the `io.github.benas.jpopulator.randomizers` package. Of course, as we have just seen, you can provide your custom randomizers and use them with jPopulator.
+jPopulator comes with several built-in randomizers for commom attribures such as first name, last name, email, city, country, etc. These randomizers can be found in the [io.github.benas.jpopulator.randomizers](https://github.com/benas/jPopulator/tree/master/src/main/java/io/github/benas/jpopulator/randomizers) package. Of course, as we have just seen, you can provide your custom randomizers and use them with jPopulator.
