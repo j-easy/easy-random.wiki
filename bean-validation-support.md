@@ -14,7 +14,7 @@ public class Person {
 }
 ```
 
-If you populate a Person bean using jPopulator, the generated value for `birthDate` field will be a random date in the past. This feature allows you to generate valid random data according to constraints already defined on your beans.
+If you populate a `Person` bean using jPopulator, the generated value for `birthDate` field will be a random date in the past. This feature allows you to generate valid random data according to constraints already defined on your beans.
 
 You can find a complete example of bean validation support [here](https://github.com/benas/jPopulator/blob/master/src/test/java/io/github/benas/jpopulator/impl/BeanValidationTest.java).
 
