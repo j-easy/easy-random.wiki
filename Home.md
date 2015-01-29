@@ -28,7 +28,7 @@ Person person = populator.populateBean(Person.class);
 
 And voila! jPopulator will introspect the Person type hierarchy, generate an instance for each nested bean and populate it with random data.
 
-Without jPopulator, you would write the following code:
+**Without** jPopulator, you would write the following code:
 
 ```java
 Street street = new Street(12, (byte) 1, "Oxford street");
