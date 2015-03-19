@@ -19,6 +19,6 @@ In order to use jPopulator in your maven based project, add the following depend
 <dependency>
     <groupId>io.github.benas</groupId>
     <artifactId>jpopulator</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 ```
