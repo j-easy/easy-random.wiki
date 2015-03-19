@@ -60,4 +60,4 @@ If you want to register a custom randomizer , you can use the following configur
 </beans>
 ```
 
-In this example, we have registered a custom randomizer `EmailRandomizer` that will generate custom emails for the field `email` of type `String` in the `Person` class.
+In this example, we have registered a custom randomizer `EmailRandomizer` that will generate random emails for the field `email` of type `String` in the `Person` class.
