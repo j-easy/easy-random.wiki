@@ -48,9 +48,12 @@ Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 };
 
 Populator populator = new PopulatorBuilder()
-       .registerRandomizer(Transaction.class, Set.class,
- "accounts", new SetRandomizer<Account>(accountRandomizer))
-       .build();
+       .registerRandomizer(
+            Transaction.class, 
+            Set.class,
+            "accounts",
+            new SetRandomizer<Account>(accountRandomizer) 
+       ).build();
 
 Transaction transaction = populator.populateBean(Transaction.class);
 ```
@@ -63,6 +66,8 @@ jPopulator comes with several randomizers for collections types defined in the J
 * io.github.benas.jpopulator.randomizers.SetRandomizer
 * io.github.benas.jpopulator.randomizers.QueueRandomizer
 * io.github.benas.jpopulator.randomizers.MapRandomizer
+
+You can use these collection populators with a delegate randomizer in which you define how to generate random elements in the collection.
 
 ### Joda Time types
 
