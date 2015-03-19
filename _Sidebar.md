@@ -11,9 +11,5 @@
   * [[Bean Validation Support|bean-validation-support]]
   * [[Spring Support|spring-support]]
 
-* Use cases
-
- * [[Populating a database|populating-a-database]]
- * [[Generating a random file|generating-random-data-file]]
- * [[Load testing|load-testing]]
+* [[Use cases | use-cases]]
   
