@@ -48,13 +48,14 @@ Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 };
 
 Populator populator = new PopulatorBuilder()
-       .registerRandomizer(Transaction.class, Set.class, "accounts", new SetRandomizer<Account>(accountRandomizer))
+       .registerRandomizer(Transaction.class, Set.class,
+ "accounts", new SetRandomizer<Account>(accountRandomizer))
        .build();
 
 Transaction transaction = populator.populateBean(Transaction.class);
 ```
 
-In this example, we use the `SetRandomizer` that generates a random number of elements using the `AccountRandomizer`.
+In this example, we use the `SetRandomizer` that generates a random number of accounts using the `AccountRandomizer`.
 
 jPopulator comes with several randomizers for collections types defined in the Java Collection Framework:
 
