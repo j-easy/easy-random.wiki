@@ -1,0 +1,45 @@
+# Use cases
+
+The are many use cases where jPopulator can be useful to generate random data.
+
+## 1. Populating a database
+
+Populating a database with random data is a common requirement. If you have already the code to persist  your domain object into a database, let's say using a DAO or using the JPA, then you can simply use jPopulator to generate random domain objects and then persist them. Here is a pseudo Java program that can be used:
+
+```java
+EntityManager entityManager = entityManagerFactory.createEntityManager();
+Populator populator = new PopulatorBuilder().build();
+for (int i = 0; i < 1000; i++) {
+   entityManager.getTransaction().begin();
+   entityManager.persist(populator.populateBean(Person.class));
+   entityManager.getTransaction().commit();
+}
+entityManager.close();
+```
+
+In this example, a `EntityManager` is used to persist 1000 randomly generated instances of the `Person` domain object.
+
+## 2. Generating random data in a text file
+
+This is another common requirement for testing batch applications. Once you have generated a random domain object with jPopulator, you can write it in a specific format (CSV, XML, JSON, etc) in a text file that will serve as input to your batch application. Here is an example:
+
+```java
+PrintWriter writer = new PrintWriter("persons.csv");
+Populator populator = new PopulatorBuilder().build();
+for (int i = 0; i < 1000; i++) {
+   Person person = populator.populateBean(Person.class);
+   writer.println(Utils.toCSV(person));
+}
+writer.close();
+```
+
+The `Utils.toCSV()` would write a person as a CSV record that is written to the output file. This could be also marshalling a `Person` object to XML or JSON using your favorite framework.
+
+## 3. Other use cases
+
+There are plenty of other use cases where jPopulator can be handy:
+
+* Generating a random form bean to test the code of form validation
+* Generating a random model object in a MVC application to test the view rendering
+* Generating a high number of request objects to load-test a web service
+* etc..
