@@ -1,12 +1,14 @@
-### Java types
+# Supported types
+
+### 1. Java types
 
 By default, jPopulator can generate random values for all Java built-in types (primitive and boxed) : int, long, String, Boolean, etc
 
-### Enumeration types
+### 2. Enumeration types
 
 Enumeration types are also supported. In the previous example, jPopulator generated random values for enum type `Gender`. jPopulator will pick up a random value from the enumeration values set and set it to the field of the enumeration type.
 
-### Arrays and Collection types
+### 3. Arrays and Collection types
 
 jPopulator can handle arrays and collection types defined in the [Java Collections Framework](http://docs.oracle.com/javase/tutorial/collections/) (All interfaces defined in the `java.util` package: Set, List, Map, etc).
 
@@ -69,7 +71,7 @@ jPopulator comes with several randomizers for collections types defined in the J
 
 You can use these collection populators with a delegate randomizer in which you define how to generate random elements in the collection.
 
-### Joda Time types
+### 4. Joda Time types
 
 As of version 1.2, jPopulator can generate random values for the following [Joda Time](http://www.joda.org/joda-time/) types:
 
