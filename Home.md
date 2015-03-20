@@ -3,7 +3,7 @@
 Testing applications against random input, also known as [Monkey Tests](http://en.wikipedia.org/wiki/Monkey_test) :monkey_face:, is an essential step to improve stability and robustness.
 
 There are many use cases where one may need to generate random data during tests such as:
-* Populating a database with random data
+* Populating a test database with random data
 * Generating random input file for a batch application
 * Generating random model to test view rendering in a MVC web application
 * Generating random form input to test form validation
