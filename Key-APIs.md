@@ -6,7 +6,7 @@ The key API of jPopulator is the `Populator` interface:
 public interface Populator {
 
     /**
-     * Populate a java bean instance for the given type.<br/>
+     * Populate a java bean instance for the given type.
      * It is possible to exclude some fields from being populated using the excludeFields param.
      *
      * @param type the type for which a java bean instance will be populated
@@ -17,7 +17,7 @@ public interface Populator {
     <T> T populateBean(final Class<T> type, final String... excludedFields);
 
     /**
-     * Populate a random number of java bean instances for the given type.<br/>
+     * Populate a random number of java bean instances for the given type.
      * It is possible to exclude some fields from being populated using the excludeFields param.
      *
      * @param type the type for which java bean instances will be populated
