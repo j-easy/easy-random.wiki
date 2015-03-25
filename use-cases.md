@@ -2,9 +2,9 @@
 
 The are many use cases where jPopulator can be useful to generate random data.
 
-## 1. Populating a database
+## 1. Populating a test database
 
-Populating a database with random data is a common requirement. If you have already the code to persist  your domain object into a database, let's say using a DAO or using the JPA, then you can simply use jPopulator to generate random domain objects and then persist them. Here is a pseudo Java program that can be used:
+Populating a database with random data is a common requirement. If you have already the code to persist  your domain object into a database, let's say using a DAO or using JPA, then you can simply use jPopulator to generate random domain objects and then persist them. Here is a pseudo Java program that can be used:
 
 ```java
 EntityManager entityManager = entityManagerFactory.createEntityManager();
