@@ -13,7 +13,7 @@ Please follow these instructions :
 
 ### Maven usage
 
-In order to use jPopulator in your maven based project, add the following dependency to your pom.xml :
+In order to use jPopulator in your maven based project, add the following dependency to your `pom.xml` :
 
 ```xml
 <dependency>
@@ -21,4 +21,13 @@ In order to use jPopulator in your maven based project, add the following depend
     <artifactId>jpopulator</artifactId>
     <version>1.2.0</version>
 </dependency>
+```
+
+If you need to use current snapshot version (1.3.0-SNAPSHOT), add the following repository in your `pom.xml`:
+
+```xml
+<repository>
+    <id>ossrh</id>
+    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+</repository>
 ```
