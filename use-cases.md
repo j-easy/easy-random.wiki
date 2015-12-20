@@ -1,10 +1,10 @@
 # Use cases
 
-The are many use cases where jPopulator can be useful to generate random data.
+The are many use cases where Random Beans can be useful to generate random data.
 
 ## 1. Populating a test database
 
-Populating a database with random data is a common requirement. If you have already the code to persist  your domain object into a database, let's say using a DAO or using JPA, then you can simply use jPopulator to generate random domain objects and then persist them. Here is a pseudo Java program that can be used:
+Populating a database with random data is a common requirement. If you have already the code to persist  your domain object into a database, let's say using a DAO or using JPA, then you can simply use Random Beans to generate random domain objects and then persist them. Here is a pseudo Java program that can be used:
 
 ```java
 EntityManager entityManager = entityManagerFactory.createEntityManager();
@@ -21,7 +21,7 @@ In this example, a `EntityManager` is used to persist 1000 randomly generated in
 
 ## 2. Generating random data in a text file
 
-This is another common requirement for testing batch applications. Once you have generated a random domain object with jPopulator, you can write it in a specific format (CSV, XML, JSON, etc) in a text file that will serve as input to your batch application. Here is an example:
+This is another common requirement for testing batch applications. Once you have generated a random domain object with Random Beans, you can write it in a specific format (CSV, XML, JSON, etc) in a text file that will serve as input to your batch application. Here is an example:
 
 ```java
 PrintWriter writer = new PrintWriter("persons.csv");
@@ -37,7 +37,7 @@ The `Utils.toCSV()` would write a person as a CSV record that is written to the 
 
 ## 3. Other use cases
 
-There are plenty of other use cases where jPopulator can be handy:
+There are plenty of other use cases where Random Beans can be handy:
 
 * Generating a random form bean to test the code of form validation
 * Generating a random model object in a MVC application to test the view rendering
