@@ -1,6 +1,6 @@
 ## 1. The `Populator` interface
 
-The key API of jPopulator is the `Populator` interface:
+The key API of Random Beans is the `Populator` interface:
 
 ```java
 public interface Populator {
@@ -42,42 +42,12 @@ public interface Populator {
 }
 ```
 
-You can populate a single instance or a random or fixed number of instances of any Java type. jPopulator will introspect your object type hierarchy, generate an instance for each nested bean and populate it with random data.
+You can populate a single instance or a random or fixed number of instances of any Java type. Random Beans will introspect your object type hierarchy, generate an instance for each nested bean and populate it with random data.
 
-jPopulator comes with a default implementation of the `Populator` interface that you can create using the `PopulatorBuilder` API :
-
-```java
-Populator populator = new PopulatorBuilder().build();
-```
-
-**Note:** The type of the object to populate must provide a default constructor and a public setter for each field (so that jPopulator can instantiate it and set random values to its fields). If your object is a [standard java bean](http://en.wikipedia.org/wiki/JavaBeans), default constructor and setters would be already defined in your object.
-
-## 2. Field exclusion
-
-You can exclude some fields from being populated in two ways:
-
-### 2.1 Specifying the list of fields to exclude
-
-All methods of the `Populator` interface allow you to specify the list of fields to exclude in the last argument. Let's say you want to exclude the `firstName` field in the `Person` class, you can use this snippet:
+Random Beans comes with a default implementation of the `Populator` interface that you can create using the `PopulatorBuilder` API :
 
 ```java
 Populator populator = new PopulatorBuilder().build();
-Person person = populator.populateBean(Person.class, "firstName");
 ```
 
-### 2.2 Using the `@Exclude` annotation
-
-You can also annotate fields to exclude using the `io.github.benas.jpopulator.api.Exclude` annotation:
-
-```java
-public class Person {
-
-   @Exclude
-   private String firstName;
-
-}
-```
-
-In this example, the `firstName` field will be excluded by jPopulator.
-
-**Note:** Adding an annotation on a field is fine for beans you that you can modify. If you are not able to add this annotation on your bean, you can always use the `Populator` API (which is less intrusive).
+**Note:** The type of the object to populate must provide a default constructor and a public setter for each field (so that Random Beans can instantiate it and set random values to its fields). If your object is a [standard java bean](http://en.wikipedia.org/wiki/JavaBeans), default constructor and setters would be already defined in your object.
