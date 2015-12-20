@@ -6,6 +6,7 @@
 
   * [[Key APIs|key-apis]]
   * [[Controlling the randomness|controlling-the-randomness]]
+  * [[Excluding fields|excluding fields]]
   * [[Supported types|supported-types]]
   * [[I18N Support|i18n-support]]
   * [[Bean Validation Support|bean-validation-support]]
