@@ -1,10 +1,10 @@
 # Spring Support
 
-You can use jPopulator in your Spring based application thanks to the built-in  `io.github.benas.jpopulator.spring.JPopulatorFactoryBean`. This factory bean allows you to create jPopulator instances as beans in you Spring's application context.
+You can use Random Beans in your Spring based application thanks to the built-in  `io.github.benas.randombeans.spring.PopulatorFactoryBean`. This factory bean allows you to create `Populator` instances as beans in you Spring's application context.
 
 ### 1. Using default randomizers
 
-If you need to use jPopulator as a Spring bean with default randomizers, you can simply declare it as follows in your Spring configuration:
+If you need to use `Populator` as a Spring bean with default randomizers, you can simply declare it as follows in your Spring configuration:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -13,8 +13,8 @@ If you need to use jPopulator as a Spring bean with default randomizers, you can
        xsi:schemaLocation="http://www.springframework.org/schema/beans
        http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!-- declare jPopulator bean -->
-    <bean id="populator" class="io.github.benas.jpopulator.spring.JPopulatorFactoryBean"/>
+    <!-- declare Populator bean -->
+    <bean id="populator" class="io.github.benas.randombeans.spring.PopulatorFactoryBean"/>
 
 </beans>
 ```
@@ -37,22 +37,22 @@ If you want to register a custom randomizer , you can use the following configur
        xsi:schemaLocation="http://www.springframework.org/schema/beans
        http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!-- declare jPopulator bean -->
-    <bean id="populator" class="io.github.benas.jpopulator.spring.JPopulatorFactoryBean">
+    <!-- declare Populator bean -->
+    <bean id="populator" class="io.github.benas.randombeans.spring.PopulatorFactoryBean">
         <property name="randomizers">
             <list value-type="java.util.ArrayList">
-                <ref bean="emailRandomizerBean"/>
+                <ref bean="nameRandomizer"/>
             </list>
         </property>
     </bean>
 
     <!-- declare the custom randomizer bean -->
-    <bean id="emailRandomizerBean" class="io.github.benas.jpopulator.spring.RandomizerBean">
-        <constructor-arg type="java.lang.Class" index="0" value="io.github.benas.jpopulator.beans.Person"/>
+    <bean id="nameRandomizer" class="io.github.benas.randombeans.spring.RandomizerBean">
+        <constructor-arg type="java.lang.Class" index="0" value="io.github.benas.randombeans.beans.Person"/>
         <constructor-arg type="java.lang.Class" index="1" value="java.lang.String"/>
-        <constructor-arg value="email"/>
+        <constructor-arg value="name"/>
         <constructor-arg>
-            <bean class="io.github.benas.jpopulator.randomizers.EmailRandomizer"/>
+            <bean class="io.github.benas.randombeans.spring.NameRandomizer"/>
         </constructor-arg>
     </bean>
 
@@ -60,4 +60,4 @@ If you want to register a custom randomizer , you can use the following configur
 </beans>
 ```
 
-In this example, we have registered a custom randomizer `EmailRandomizer` that will generate random emails for the field `email` of type `String` in the `Person` class.
+In this example, we have registered a custom randomizer `NameRandomizer` that will generate random names for the field `name` of type `String` in the `Person` class.
