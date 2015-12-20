@@ -7,7 +7,7 @@ public interface Populator {
 
     /**
      * Populate a java bean instance for the given type.
-     * It is possible to exclude some fields from being populated using the excludeFields param.
+     * It is possible to exclude some fields from being populated using the excludedFields param.
      *
      * @param type the type for which a java bean instance will be populated
      * @param excludedFields the name of fields to exclude
@@ -18,7 +18,7 @@ public interface Populator {
 
     /**
      * Populate a random number of java bean instances for the given type.
-     * It is possible to exclude some fields from being populated using the excludeFields param.
+     * It is possible to exclude some fields from being populated using the excludedFields param.
      *
      * @param type the type for which java bean instances will be populated
      * @param excludedFields the name of fields to exclude
