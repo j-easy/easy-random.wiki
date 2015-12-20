@@ -2,15 +2,15 @@
 
 ### 1. Java types
 
-By default, jPopulator can generate random values for all Java built-in types (primitive and boxed) : int, long, String, Boolean, etc
+By default, Random Beans can generate random values for all Java built-in types (primitive and boxed) : int, long, String, Boolean, etc
 
 ### 2. Enumeration types
 
-Enumeration types are also supported. In the previous example, jPopulator generated random values for enum type `Gender`. jPopulator will pick up a random value from the enumeration values set and set it to the field of the enumeration type.
+Enumeration types are also supported. In the previous example, Random Beans generated random values for enum type `Gender`. Random Beans will pick up a random value from the enumeration values set and set it to the field of the enumeration type.
 
 ### 3. Arrays and Collection types
 
-jPopulator can handle arrays and collection types defined in the [Java Collections Framework](http://docs.oracle.com/javase/tutorial/collections/) (All interfaces defined in the `java.util` package: Set, List, Map, etc).
+Random Beans can handle arrays and collection types defined in the [Java Collections Framework](http://docs.oracle.com/javase/tutorial/collections/) (All interfaces defined in the `java.util` package: Set, List, Map, etc).
 
 **Note**: The field type must be a collection **interface** (and not a class):
 
@@ -24,7 +24,7 @@ class Person {
 }
 ```
 
-For the moment, jPopulator generates empty arrays and collections. Populating collections is planned for a future release. In the meanwhile, you can use a custom randomizer to populate a collection with random elements. Let's see an example:
+For the moment, Random Beans generates empty arrays and collections. Populating collections is planned for a future release. In the meanwhile, you can use a custom randomizer to populate a collection with random elements. Let's see an example:
 
 ```java
 public class Transaction {
@@ -34,7 +34,7 @@ public class Transaction {
 }
 ```
 
-By default, if you populate a `Transaction` object with jPopulator, you will get an empty set of accounts.
+By default, if you populate a `Transaction` object with Random Beans, you will get an empty set of accounts.
 In order to generate a non-empty set, you can create a custom `AccountRandomizer` and use it as a delegate with the built-in `SetRandomizer`:
 
 ```java
@@ -62,18 +62,18 @@ Transaction transaction = populator.populateBean(Transaction.class);
 
 In this example, we use the `SetRandomizer` that generates a random number of accounts using the `AccountRandomizer`.
 
-jPopulator comes with several randomizers for collections types defined in the Java Collection Framework:
+Random Beans comes with several randomizers for collections types defined in the Java Collection Framework:
 
-* io.github.benas.jpopulator.randomizers.ListRandomizer
-* io.github.benas.jpopulator.randomizers.SetRandomizer
-* io.github.benas.jpopulator.randomizers.QueueRandomizer
-* io.github.benas.jpopulator.randomizers.MapRandomizer
+* io.github.benas.randombeans.randomizers.ListRandomizer
+* io.github.benas.randombeans.randomizers.SetRandomizer
+* io.github.benas.randombeans.randomizers.QueueRandomizer
+* io.github.benas.randombeans.randomizers.MapRandomizer
 
 You can use these collection populators with a delegate randomizer in which you define how to generate random elements in the collection.
 
 ### 4. Joda Time types
 
-As of version 1.2, jPopulator can generate random values for the following [Joda Time](http://www.joda.org/joda-time/) types:
+As of version 1.2, Random Beans can generate random values for the following [Joda Time](http://www.joda.org/joda-time/) types:
 
 * org.joda.time.DateTime
 * org.joda.time.LocalDate
