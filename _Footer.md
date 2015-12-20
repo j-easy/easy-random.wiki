@@ -1,1 +1,1 @@
-jPopulator is created by [Mahmoud Ben Hassine](http://www.mahmoud-benhassine.fr) and the [awesome contributors](https://github.com/benas/jPopulator#awesome-contributors)
+Random Beans is created by [Mahmoud Ben Hassine](http://benas.github.io) and the [awesome contributors](https://github.com/benas/random-beans#awesome-contributors)
