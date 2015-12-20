@@ -9,28 +9,21 @@ There are many use cases where one may need to generate random data during tests
 * Generating random form input to test form validation
 * etc
 
-Generating random data is a tedious task, especially when the domain model involves many related classes. This is where jPopulator comes to play, to help you populating your domain objects easily with random data.
+Generating random data is a tedious task, especially when the domain model involves many related classes. This is where Random Beans comes to play, to help you populating your domain objects easily with random data.
 
-So if you love Monkey tests, jPopulator will be your best friend!
+Let's see a quick example, suppose you have the following classes:
 
-# What is jPopulator?
+![](https://github.com/benas/random-beans/raw/master/site/person.png)
 
-jPopulator is a java library that allows you to populate java beans with random data.
-
-Populating a deep type hierarchy by hand is a tedious task and the goal of jPopulator is to make this task hassle-free. Let's see an example, suppose you have the following classes:
-
-![](https://github.com/benas/jPopulator/raw/master/site/person.png)
-
-If you want to populate a Person bean with jPopulator, you simply write this:
+With Random Beans, generating a random `Person` object can be done like this:
 
 ```java
-Populator populator = new PopulatorBuilder().build();
+Populator populator = aNewPopulator().build();
 Person person = populator.populateBean(Person.class);
 ```
 
-And voila! jPopulator will introspect the Person type hierarchy, generate an instance for each nested bean and populate it with random data.
-
-**Without** jPopulator, you would write the following code:
+The library will **recursively** populate all the object graph.
+Without Random Beans, you would write something like:
 
 ```java
 Street street = new Street(12, (byte) 1, "Oxford street");
@@ -60,4 +53,4 @@ person.setGender(Gender.MALE);
 person.setAddress(address);
 ```
 
-As you can see, jPopulator can save you from writing all this bean populating code.
+As you can see, Random Beans can tremendously reduce the code of generating random test data than doing it by hand.
