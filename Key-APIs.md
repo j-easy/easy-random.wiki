@@ -1,4 +1,4 @@
-## 1. The `Populator` interface
+## The `Populator` interface
 
 The key API of Random Beans is the `Populator` interface:
 
