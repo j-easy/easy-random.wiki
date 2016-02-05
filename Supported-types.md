@@ -10,21 +10,9 @@ Enumeration types are also supported. In the previous example, Random Beans gene
 
 ### 3. Arrays and Collection types
 
-Random Beans can handle arrays and collection types defined in the [Java Collections Framework](http://docs.oracle.com/javase/tutorial/collections/) (All interfaces defined in the `java.util` package: Set, List, Map, etc).
+Random Beans can handle arrays and collection types defined in the [Java Collections Framework](http://docs.oracle.com/javase/tutorial/collections/).
 
-**Note**: The field type must be a collection **interface** (and not a class):
-
-```java
-class Person {
-
-  private List<String> nickNames; // compliant
-
-  private ArrayList<Person> friends; // Not compliant
-
-}
-```
-
-For the moment, Random Beans generates empty arrays and collections. Populating collections is planned for a future release. In the meanwhile, you can use a custom randomizer to populate a collection with random elements. Let's see an example:
+You can also use a custom randomizer to populate a collection with random elements. Let's see an example:
 
 ```java
 public class Transaction {
@@ -34,8 +22,7 @@ public class Transaction {
 }
 ```
 
-By default, if you populate a `Transaction` object with Random Beans, you will get an empty set of accounts.
-In order to generate a non-empty set, you can create a custom `AccountRandomizer` and use it as a delegate with the built-in `SetRandomizer`:
+You can create a custom `AccountRandomizer` and use it as a delegate with the built-in `SetRandomizer`:
 
 ```java
 Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
@@ -50,12 +37,8 @@ Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 };
 
 Populator populator = new PopulatorBuilder()
-       .registerRandomizer(
-            Transaction.class, 
-            Set.class,
-            "accounts",
-            new SetRandomizer<Account>(accountRandomizer) 
-       ).build();
+       .randomize(field().named("accounts").ofType(Set.class).inClass(Transaction.class), new SetRandomizer<Account>(accountRandomizer))
+.build();
 
 Transaction transaction = populator.populateBean(Transaction.class);
 ```
