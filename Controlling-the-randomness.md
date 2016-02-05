@@ -51,6 +51,7 @@ You can do that in two ways:
 
 ```java
 class Person {
+
     @Randomizer(NameRandomizer.class)
     private String name;
 }
@@ -60,7 +61,7 @@ class Person {
 
 ```java
 Populator populator = aNewPopulator()
-   .registerRandomizer(Person.class, "name", String.class, new NameRandomizer());
+   .randomize(field().named("name").ofType(String.class).inClass(Person.class).get(), new NameRandomizer());
    .build();
 ```
 
