@@ -7,37 +7,40 @@ public interface Populator {
 
     /**
      * Populate a java bean instance for the given type.
-     * It is possible to exclude some fields from being populated using the excludedFields param.
+     * It is possible to exclude some fields from being populated using the {@code excludedFields} parameter.
      *
-     * @param type the type for which a java bean instance will be populated
+     * @param type           the type for which an instance will be populated
      * @param excludedFields the name of fields to exclude
-     * @param <T> the actual type of the target java bean
+     * @param <T>            the actual type of the target java bean
      * @return a populated instance of the given type
+     * @throws BeanPopulationException when unable to populate an instance of the given type
      */
-    <T> T populateBean(final Class<T> type, final String... excludedFields);
+    <T> T populateBean(final Class<T> type, final String... excludedFields) throws BeanPopulationException;
 
     /**
-     * Populate a random number of java bean instances for the given type.
-     * It is possible to exclude some fields from being populated using the excludedFields param.
+     * Populate a random number of instances for the given type.
+     * It is possible to exclude some fields from being populated using the {@code excludedFields} parameter.
      *
-     * @param type the type for which java bean instances will be populated
+     * @param type           the type for which instances will be populated
      * @param excludedFields the name of fields to exclude
-     * @param <T> the actual type of the target java bean
+     * @param <T>            the actual type of the target java bean
      * @return a list of populated instances of the given type
+     * @throws BeanPopulationException when unable to populate an instance of the given type
      */
-    <T> List<T> populateBeans(final Class<T> type, final String... excludedFields);
+    <T> List<T> populateBeans(final Class<T> type, final String... excludedFields) throws BeanPopulationException;
 
     /**
-     * Populate a fixed number of java bean instances for the given type.
-     * It is possible to exclude some fields from being populated using the excludeFields param.
+     * Populate a fixed number of instances for the given type.
+     * It is possible to exclude some fields from being populated using the {@code excludedFields} parameter.
      *
-     * @param type the type for which java bean instances will be populated
+     * @param type           the type for which instances will be populated
      * @param excludedFields the name of fields to exclude
-     * @param size the number of instances to populate
-     * @param <T> the actual type of the target java bean
+     * @param size           the number of instances to populate
+     * @param <T>            the actual type of the target java bean
      * @return a list of populated instances of the given type
+     * @throws BeanPopulationException when unable to populate an instance of the given type
      */
-    <T> List<T> populateBeans(final Class<T> type, final int size, final String... excludedFields);
+    <T> List<T> populateBeans(final Class<T> type, int size, final String... excludedFields) throws BeanPopulationException;
 
 }
 ```
@@ -49,5 +52,3 @@ Random Beans comes with a default implementation of the `Populator` interface th
 ```java
 Populator populator = new PopulatorBuilder().build();
 ```
-
-**Note:** The type of the object to populate must provide a default constructor and a public setter for each field (so that Random Beans can instantiate it and set random values to its fields). If your object is a [standard java bean](http://en.wikipedia.org/wiki/JavaBeans), default constructor and setters would be already defined in your object.
