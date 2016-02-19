@@ -1,4 +1,4 @@
-# Random Seed
+### Setting the seed parameter
 
 The `EnhancedRandom` API can be configured with a `seed` option in order to generate the same random instances:
 
