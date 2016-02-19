@@ -18,8 +18,8 @@ Let's see a quick example, suppose you have the following classes:
 With Random Beans, generating a random `Person` object can be done like this:
 
 ```java
-Populator populator = aNewPopulator().build();
-Person person = populator.populateBean(Person.class);
+EnhancedRandom enhancedRandom = new EnhancedRandomBuilder().build();
+Person person = enhancedRandom.nextObject(Person.class);
 ```
 
 The library will **recursively** populate all the object graph.
