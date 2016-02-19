@@ -4,14 +4,14 @@ The are many use cases where Random Beans can be useful to generate random data.
 
 ## 1. Populating a test database
 
-Populating a database with random data is a common requirement. If you have already the code to persist  your domain object into a database, let's say using a DAO or using JPA, then you can simply use Random Beans to generate random domain objects and then persist them. Here is a pseudo Java program that can be used:
+Populating a database with random data is a common requirement. If you have already the code to persist  your domain object into a database, let's say using a DAO or using JPA, then you can use Random Beans to generate random domain objects and then persist them. Here is a pseudo Java program that can be used:
 
 ```java
 EntityManager entityManager = entityManagerFactory.createEntityManager();
-Populator populator = new PopulatorBuilder().build();
+EnhancedRandom enhancedRandom = new EnhancedRandomBuilder().build();
 for (int i = 0; i < 1000; i++) {
    entityManager.getTransaction().begin();
-   entityManager.persist(populator.populateBean(Person.class));
+   entityManager.persist(enhancedRandom.nextObject(Person.class));
    entityManager.getTransaction().commit();
 }
 entityManager.close();
@@ -21,13 +21,13 @@ In this example, a `EntityManager` is used to persist 1000 randomly generated in
 
 ## 2. Generating random data in a text file
 
-This is another common requirement for testing batch applications. Once you have generated a random domain object with Random Beans, you can write it in a specific format (CSV, XML, JSON, etc) in a text file that will serve as input to your batch application. Here is an example:
+This is another common requirement for testing batch applications. Once you have generated a random domain object with Random Beans, you can marshall it in a specific format (CSV, XML, JSON, etc) and write it in a text file that will serve as input to your batch application. Here is an example:
 
 ```java
 PrintWriter writer = new PrintWriter("persons.csv");
-Populator populator = new PopulatorBuilder().build();
+EnhancedRandom enhancedRandom = new EnhancedRandomBuilder().build();
 for (int i = 0; i < 1000; i++) {
-   Person person = populator.populateBean(Person.class);
+   Person person = enhancedRandom.nextObject(Person.class);
    writer.println(Utils.toCSV(person));
 }
 writer.close();
@@ -42,4 +42,5 @@ There are plenty of other use cases where Random Beans can be handy:
 * Generating a random form bean to test the code of form validation
 * Generating a random model object in a MVC application to test the view rendering
 * Generating a high number of request objects to load-test a web service
+* Generating a random array of numbers to compare sorting algorithms
 * etc..
