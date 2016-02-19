@@ -17,15 +17,24 @@ class Person {
 #### Or programmatically like this:
 
 ```java
-Populator populator = aNewPopulatorBuilder().build();
-Person person = populator.populateBean(Person.class, "age");
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder().build();
+Person person = enhancedRandom.nextObject(Person.class, "age");
 
 // or
 
-Populator populator = aNewPopulatorBuilder()
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
    .exclude(field().named("age").ofType(Integer.class).inClass(Person.class).get())
    .build();
-Person person = populator.populateBean(Person.class);
+Person person = enhancedRandom.nextObject(Person.class);
+
+// or
+
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
+   .randomize(field().named("age").ofType(Integer.class).inClass(Person.class).get(), new SkipRandomizer())
+   .build();
+Person person = enhancedRandom.nextObject(Person.class);
 ```
 
-The second argument of the `populator.populateBean ` method is a var arg list of fields to exclude.
+The second argument of the `enhancedRandom.nextObject` method is a var arg list of fields to exclude.
+
+The `SkipRandomizer` is a typical implementation of the [Null Object Pattern](https://en.wikipedia.org/wiki/Null_Object_pattern) and allows you to skip fields from being populated.
