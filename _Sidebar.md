@@ -6,9 +6,9 @@
 
   * [[Key APIs|key-apis]]
   * [[Controlling the randomness|controlling-the-randomness]]
-  * [[Excluding fields|excluding fields]]
+  * [[Field exclusion|excluding fields]]
   * [[Supported types|supported-types]]
-  * [[I18N Support|i18n-support]]
+  * [[Classpath Scanning|classpath-scanning]]
   * [[Bean Validation Support|bean-validation-support]]
   * [[Spring Support|spring-support]]
 
