@@ -60,11 +60,11 @@ class Person {
 #### Or programmatically by registering the randomizer like this:
 
 ```java
-Populator populator = aNewPopulator()
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
    .randomize(field().named("name").ofType(String.class).inClass(Person.class).get(), new NameRandomizer());
    .build();
 ```
 
 This snippet tells Random Beans to use the `NameRandomizer` to generate random values for the field named `name` of type `String` in the `Person` type.
 
-Random Beans comes with several built-in randomizers for commom attributes such as first name, last name, email, city, country, etc. These randomizers can be found in the [io.github.benas.randombeans.randomizers](https://github.com/benas/random-beans/tree/master/random-beans/src/main/java/io/github/benas/randombeans/randomizers) package. Of course, as we have just seen, you can provide your custom randomizers and use them with Random Beans.
+Random Beans comes with several built-in randomizers for commom attributes such as first name, last name, email, city, country, etc. These randomizers can be found in the [io.github.benas.randombeans.randomizers](https://github.com/benas/random-beans/tree/master/random-beans/src/main/java/io/github/benas/randombeans/randomizers) package of the `random-beans-randomizers` module. Of course, as we have just seen, you can provide your custom randomizers and use them with Random Beans.
