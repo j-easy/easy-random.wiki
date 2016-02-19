@@ -1,4 +1,4 @@
-# Controlling the randomness
+### The `Randomizer` interface
 
 By default, Random Beans generates random values according to field type. For example, if you have the following `Person` class:
 
