@@ -1,6 +1,6 @@
 # Classpath Scanning
 
-When the target object declares a field of an abstract or interface type, Random Beans will throw an `ObjectGenerationException` saying that it was unable to create a random instance of the abstract/interface type. The `scanClasspathForConcreteTypes` parameter tells Random Beans to scan the classpath and look for a concrete subtype of the abstract/interface field. Let's see an example:
+When the target object declares a field of an abstract or interface type, Random Beans will throw an `ObjectGenerationException` saying that it was unable to create a random instance of the abstract/interface type. The `scanClasspathForConcreteTypes` parameter tells Random Beans to scan the classpath and look for a concrete subtype of the abstract/interface field. Let's see a quick example:
 
 ```java
 abstract class Bar {}
@@ -15,7 +15,7 @@ class Foo {
 Let's try to generate a random instance of `Foo`:
 
 ```java
-EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = new EnhancedRandomBuilder()
    .scanClasspathForConcreteTypes(true)
    .build();
 Foo foo = enhancedRandom.nextObject(Foo.class);
