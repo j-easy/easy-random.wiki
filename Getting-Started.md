@@ -15,6 +15,7 @@ To build Random Beans from sources, you need to have git and maven installed and
 Please follow these instructions :
 
 * `$>git clone https://github.com/benas/random-beans`
+* `$>cd random-beans`
 * `$>mvn install`
 
 ### Maven usage
@@ -30,7 +31,7 @@ In order to use Random Beans in your maven based project, add the following depe
 </dependency>
 ```
 
-If you need to use current snapshot version (2.1.0-SNAPSHOT), add the following repository in your `pom.xml`:
+If you need to use current snapshot version (3.0.0-SNAPSHOT), add the following repository in your `pom.xml`:
 
 ```xml
 <repository>
