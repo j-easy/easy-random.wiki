@@ -13,7 +13,7 @@ If you need to use `EnhancedRandom` as a Spring bean with default randomizers, y
        xsi:schemaLocation="http://www.springframework.org/schema/beans
        http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!-- declare Populator bean -->
+    <!-- declare EnhancedRandom bean -->
     <bean id="enhancedRandom" class="io.github.benas.randombeans.spring.EnhancedRandomFactoryBean"/>
 
 </beans>
@@ -37,7 +37,7 @@ If you want to register a custom randomizer , you can use the following configur
        xsi:schemaLocation="http://www.springframework.org/schema/beans
        http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!-- declare Populator bean -->
+    <!-- declare EnhancedRandom bean -->
     <bean id="enhancedRandom" class="io.github.benas.randombeans.spring.EnhancedRandomFactoryBean">
         <property name="randomizers">
             <list value-type="java.util.ArrayList">
