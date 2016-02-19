@@ -1,10 +1,10 @@
 # Spring Support
 
-You can use Random Beans in your Spring based application thanks to the built-in  `io.github.benas.randombeans.spring.PopulatorFactoryBean`. This factory bean allows you to create `Populator` instances as beans in you Spring's application context.
+You can use Random Beans in your Spring based application thanks to the built-in  `io.github.benas.randombeans.spring.EnhancedRandomFactoryBean`. This factory bean allows you to create `EnhancedRandom` instances as beans in you Spring's application context.
 
 ### 1. Using default randomizers
 
-If you need to use `Populator` as a Spring bean with default randomizers, you can simply declare it as follows in your Spring configuration:
+If you need to use `EnhancedRandom` as a Spring bean with default randomizers, you can simply declare it as follows in your Spring configuration:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -14,7 +14,7 @@ If you need to use `Populator` as a Spring bean with default randomizers, you ca
        http://www.springframework.org/schema/beans/spring-beans.xsd">
 
     <!-- declare Populator bean -->
-    <bean id="populator" class="io.github.benas.randombeans.spring.PopulatorFactoryBean"/>
+    <bean id="enhancedRandom" class="io.github.benas.randombeans.spring.EnhancedRandomFactoryBean"/>
 
 </beans>
 ```
@@ -23,7 +23,7 @@ You can then get the bean from the application context:
 
 ```java
 ApplicationContext applicationContext = new ClassPathXmlApplicationContext("application-context.xml");
-Populator populator = (Populator) applicationContext.getBean("populator");
+EnhancedRandom enhancedRandom = applicationContext.getBean(EnhancedRandom.class);
 ```
 
 ### 2. Registering a custom randomizer
@@ -38,7 +38,7 @@ If you want to register a custom randomizer , you can use the following configur
        http://www.springframework.org/schema/beans/spring-beans.xsd">
 
     <!-- declare Populator bean -->
-    <bean id="populator" class="io.github.benas.randombeans.spring.PopulatorFactoryBean">
+    <bean id="enhancedRandom" class="io.github.benas.randombeans.spring.EnhancedRandomFactoryBean">
         <property name="randomizers">
             <list value-type="java.util.ArrayList">
                 <ref bean="nameRandomizer"/>
