@@ -6,7 +6,7 @@
 
   * [[Key APIs|key-apis]]
   * [[Controlling the randomness|controlling-the-randomness]]
-  * [[Randomizer registry|randomizer-registry]]
+  * [[Randomizer registry|Grouping Randomizers]]
   * [[Field exclusion|excluding fields]]
   * [[Supported types|supported-types]]
   * [[Classpath Scanning|classpath-scanning]]
