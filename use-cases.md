@@ -8,7 +8,7 @@ Populating a database with random data is a common requirement. If you have alre
 
 ```java
 EntityManager entityManager = entityManagerFactory.createEntityManager();
-EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder().build();
+EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder().build();
 for (int i = 0; i < 1000; i++) {
    entityManager.getTransaction().begin();
    entityManager.persist(enhancedRandom.nextObject(Person.class));
@@ -25,7 +25,7 @@ This is another common requirement for testing batch applications. Once you have
 
 ```java
 PrintWriter writer = new PrintWriter("persons.csv");
-EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder().build();
+EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder().build();
 for (int i = 0; i < 1000; i++) {
    Person person = enhancedRandom.nextObject(Person.class);
    writer.println(Utils.toCSV(person));
