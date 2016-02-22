@@ -24,5 +24,5 @@ You can generate a random instance any Java type using the `nextObject()` method
 Random Beans comes with a default implementation of the `EnhancedRandom` interface that you can create using the `EnhancedRandomBuilder` API :
 
 ```java
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder().build();
+EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder().build();
 ```
