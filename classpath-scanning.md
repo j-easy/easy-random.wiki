@@ -15,7 +15,7 @@ class Foo {
 Let's try to generate a random instance of `Foo`:
 
 ```java
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
    .scanClasspathForConcreteTypes(true)
    .build();
 Foo foo = enhancedRandom.nextObject(Foo.class);
