@@ -18,7 +18,7 @@ Let's see a quick example, suppose you have the following classes:
 With Random Beans, generating a random `Person` object can be done like this:
 
 ```java
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder().build();
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder().build();
 Person person = enhancedRandom.nextObject(Person.class);
 ```
 
