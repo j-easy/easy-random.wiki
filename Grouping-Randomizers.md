@@ -11,7 +11,7 @@ In this case, just add a jar in the class path specifying the provider implement
 #### 2. Explicitly using the `EnhancedRandomBuilder` API
 
 ```java
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
    .registerRandomizerRegistry(myRegistry)
    .build();
 ```
