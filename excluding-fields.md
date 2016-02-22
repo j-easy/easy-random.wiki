@@ -17,19 +17,19 @@ class Person {
 #### Or programmatically like this:
 
 ```java
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder().build();
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder().build();
 Person person = enhancedRandom.nextObject(Person.class, "age");
 
 // or
 
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
    .exclude(field().named("age").ofType(Integer.class).inClass(Person.class).get())
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
 
 // or
 
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
    .randomize(field().named("age").ofType(Integer.class).inClass(Person.class).get(), new SkipRandomizer())
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
