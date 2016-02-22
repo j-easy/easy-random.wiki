@@ -27,7 +27,7 @@ You can create a custom `AccountRandomizer` and use it as a delegate with the bu
 ```java
 Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 
-   private EnhancedRandom enhancedRandom = new EnhancedRandomBuilder().build();
+   private EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder().build();
 
    @Override
    public Account getRandomValue() {
@@ -36,7 +36,7 @@ Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 
 };
 
-EnhancedRandom enhancedRandom = new EnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
        .randomize(field().named("accounts").ofType(Set.class).inClass(Transaction.class), new SetRandomizer<Account>(accountRandomizer))
 .build();
 
