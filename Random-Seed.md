@@ -3,7 +3,7 @@
 The `EnhancedRandom` API can be configured with a `seed` option in order to generate the same random instances:
 
 ```java
-EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .seed(123L)
    .build();
 
