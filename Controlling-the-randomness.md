@@ -60,7 +60,7 @@ class Person {
 #### Or programmatically by registering the randomizer like this:
 
 ```java
-EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .randomize(field().named("name").ofType(String.class).inClass(Person.class).get(), new NameRandomizer());
    .build();
 ```
