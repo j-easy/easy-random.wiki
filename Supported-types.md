@@ -16,9 +16,7 @@ You can also use a custom randomizer to populate a collection with random elemen
 
 ```java
 public class Transaction {
-
-      private Set<Account> accounts;
-
+   private Set<Account> accounts;
 }
 ```
 
@@ -27,7 +25,7 @@ You can create a custom `AccountRandomizer` and use it as a delegate with the bu
 ```java
 Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 
-   private EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder().build();
+   private EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder().build();
 
    @Override
    public Account getRandomValue() {
@@ -36,7 +34,7 @@ Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 
 };
 
-EnhancedRandom enhancedRandom = aNewEnhancedRandomBuilder()
+EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
        .randomize(field().named("accounts").ofType(Set.class).inClass(Transaction.class), new SetRandomizer<Account>(accountRandomizer))
 .build();
 
