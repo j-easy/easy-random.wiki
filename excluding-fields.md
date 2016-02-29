@@ -23,14 +23,14 @@ Person person = enhancedRandom.nextObject(Person.class, "age");
 // or
 
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .exclude(field().named("age").ofType(Integer.class).inClass(Person.class).get())
+   .exclude(FieldDefinitionBuilder.field().named("age").ofType(Integer.class).inClass(Person.class).get())
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
 
 // or
 
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .randomize(field().named("age").ofType(Integer.class).inClass(Person.class).get(), new SkipRandomizer())
+   .randomize(FieldDefinitionBuilder.field().named("age").ofType(Integer.class).inClass(Person.class).get(), new SkipRandomizer())
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
 ```
