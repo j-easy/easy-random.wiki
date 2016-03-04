@@ -61,7 +61,7 @@ class Person {
 
 ```java
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .randomize(field().named("name").ofType(String.class).inClass(Person.class).get(), new NameRandomizer());
+   .randomize(field().named("name").ofType(String.class).inClass(Person.class).get(), new NameRandomizer())
    .build();
 ```
 
