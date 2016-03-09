@@ -1,6 +1,6 @@
 ## The `EnhancedRandom` interface
 
-The key API of Random Beans is the `EnhancedRandom` interface:
+The key API of Random Beans is the `EnhancedRandom` abstract class:
 
 ```java
 public abstract class EnhancedRandom extends Random {
