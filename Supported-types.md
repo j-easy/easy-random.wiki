@@ -58,15 +58,6 @@ You can use these collection randomizers with a delegate randomizer in which you
 
 As of version 3.0, Random Beans supports populating random values for JSR 310 types.
 
-In order to add support for Java 8 Date types, you need to add the following module:
-
-```xml
-<dependency>
-   <groupId>io.github.benas</groupId>
-   <artifactId>random-beans-java8</artifactId>
-</dependency>
-```
-
 #### 4.2 Joda Time types
 
 As of version 1.2, Random Beans can generate random values for the following [Joda Time](http://www.joda.org/joda-time/) types:
