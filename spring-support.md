@@ -28,7 +28,36 @@ EnhancedRandom enhancedRandom = applicationContext.getBean(EnhancedRandom.class)
 
 ### 2. Registering a custom randomizer
 
-If you want to register a custom randomizer , you can use the following configuration sample:
+#### 2.1 For a given type
+
+If you want to register a custom randomizer for a given type, you can use the following configuration:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="enhancedRandom" class="io.github.benas.randombeans.spring.EnhancedRandomFactoryBean">
+        <property name="mappings">
+            <map key-type="java.lang.Class">
+                <entry>
+                    <key><value>java.lang.Integer</value></key>
+                    <bean class="com.acme.MyCustomRandomizer"/>
+                </entry>
+            </map>
+        </property>
+    </bean>
+
+</beans>
+```
+
+In this example, we have registered a custom randomizer `MyCustomRandomizer` that will generate random values for _**all**_ fields of type `Integer`.
+
+#### 2.1 For a given field
+
+If you want to register a custom randomizer for a specific field, you can use the following configuration:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
