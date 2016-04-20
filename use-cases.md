@@ -43,4 +43,5 @@ There are plenty of other use cases where Random Beans can be handy:
 * Generating a random model object in a MVC application to test the view rendering
 * Generating a high number of request objects to load-test a web service
 * Generating a random array of numbers to compare sorting algorithms
+* Generating a random response of a mocked REST service
 * etc..
