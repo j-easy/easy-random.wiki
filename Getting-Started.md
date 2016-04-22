@@ -14,7 +14,7 @@ To build Random Beans from sources, you need to have git and maven installed and
 
 Please follow these instructions :
 
-* `$>git clone https://github.com/benas/random-beans`
+* `$>git clone https://github.com/benas/random-beans.git`
 * `$>cd random-beans`
 * `$>mvn install`
 
