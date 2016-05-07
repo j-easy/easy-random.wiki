@@ -14,6 +14,6 @@ public class Person {
 }
 ```
 
-If you populate a `Person` bean using Random Beans, the generated value for `birthDate` field will be a random date **in the past**. This feature allows you to generate valid random data according to constraints already defined on your beans.
+If you populate a `Person` bean using Random Beans, the generated value for `birthDate` field will be a random date **in the past**. This feature allows you to generate **valid** random data according to constraints already defined on your beans.
 
 **Note:** Currently, as of version 2.0, Random Beans can generate random valid data for all Bean Validation API annotations except `@Pattern` and `@Digits`. Support for these annotations is planned for a future release.
