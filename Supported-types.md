@@ -6,7 +6,7 @@ By default, Random Beans can generate random values for all Java built-in types 
 
 ### 2. Enumeration types
 
-Enumeration types are also supported. In the [previous example](https://github.com/benas/random-beans/wiki), Random Beans generated random values for enum type `Gender`. Random Beans will pick up a random value from the enumeration values set and set it to the field of the enumeration type.
+Enumeration types are also supported. In the [previous example](https://github.com/benas/random-beans/wiki), Random Beans generated random values for enum type `Gender`. Random Beans will pick up a random value from the enumeration values and set it to the field of the enumeration type.
 
 ### 3. Arrays and Collection types
 
