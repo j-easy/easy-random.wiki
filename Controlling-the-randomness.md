@@ -57,6 +57,8 @@ class Person {
 }
 ```
 
+Note: `@Randomizer` annotation requires a randomizer with a default constructor.
+
 #### Or programmatically by registering the randomizer like this:
 
 ```java
