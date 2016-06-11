@@ -1,4 +1,4 @@
-The `EnhancedRandomBuilder` is the main entry point to set all parameters of how Random Beans generate values:
+The `EnhancedRandomBuilder` is the main entry point to set all parameters of how to generate values:
 
 ```java
 EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
@@ -16,7 +16,7 @@ These parameters will be applied to all fields of the object graph.
 
 #### Collection size
 
-The `maxCollectionSize` parameter tells random beans to generate random collections with a bounded size.
+The `maxCollectionSize` parameter lets you bound the generated collections size.
 
 #### String length
 
@@ -24,11 +24,11 @@ Setting the `maxStringLength` parameter tells random beans to generate random st
 
 #### Setting the `Charset` parameter
 
-You can use the `charset` parameter to tell random beans to generate random values from the specified `Charset` in all character-based fields, basically strings and characters. This parameter will be applied to all `String` and `Character` fields in the object graph.
+You can use the `charset` parameter to generate random values from the specified `Charset` in all character-based fields, basically strings and characters. This parameter will be applied to all `String` and `Character` fields in the object graph.
 
 ### Bounded Date and Time values
 
-You can use the `dateRange` and `timeRange` parameters to generate bounded values for Date and Time fields.
+You can use the `dateRange` and `timeRange` parameters to generate Date and Time values in a given range.
 
 #### Setting the seed parameter
 
@@ -50,7 +50,7 @@ class Foo {
 }
 ```
 
-Let's try to generate a random instance of `Foo`:
+Let's try to generate a random instance of type `Foo`:
 
 ```java
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
