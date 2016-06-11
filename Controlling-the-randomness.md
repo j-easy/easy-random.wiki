@@ -64,7 +64,7 @@ Note: `@Randomizer` annotation requires a randomizer with a default constructor.
 
 ```java
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .randomize(field().named("name").ofType(String.class).inClass(Person.class).get(), new NameRandomizer())
+   .randomize(FieldDefinition.field().named("name").ofType(String.class).inClass(Person.class).get(), new NameRandomizer())
    .build();
 ```
 
