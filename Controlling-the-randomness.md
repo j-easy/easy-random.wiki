@@ -15,6 +15,7 @@ You may want to generate random data that would be meaningful according to the f
 This is where randomizers come to play. A randomizer is an implementation of the `Randomizer<T>` interface that controls how to generate random values for the type T :
 
 ```java
+@FunctionalInterface
 public interface Randomizer<T> {
 
     /**
