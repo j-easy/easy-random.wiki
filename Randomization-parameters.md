@@ -12,8 +12,13 @@ EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .build();
 ```
 
+##### Setting the seed parameter
 
-#### Classpath Scanning
+The `EnhancedRandom` API can be configured with a `seed` option in order to generate the same random instances.
+
+Using the same seed, each run will produce the same value. This feature is useful when you want stable random values across JVM restarts (in tests for instances).
+
+##### Classpath Scanning
 
 When the target object declares a field of an abstract or interface type, Random Beans will throw an `ObjectGenerationException` saying that it was unable to create a random instance of the abstract/interface type. The `scanClasspathForConcreteTypes` parameter tells Random Beans to scan the classpath and look for a concrete subtype of the abstract/interface field. Let's see a quick example:
 
