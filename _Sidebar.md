@@ -5,7 +5,7 @@
 * Documentation
 
   * [[Key APIs|key-apis]]
-  * [[Controlling the randomness|controlling-the-randomness]]
+  * [[Randomization parameters|Randomization parameters]]
   * [[Randomizer registry|Grouping Randomizers]]
   * [[Field exclusion|excluding fields]]
   * [[Supported types|supported-types]]
