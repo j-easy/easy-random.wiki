@@ -5,11 +5,10 @@
 * Documentation
 
   * [[Key APIs|key-apis]]
-  * [[Randomization parameters|Randomization parameters]]
-  * [[Randomizer registry|Grouping Randomizers]]
-  * [[Field exclusion|excluding fields]]
+  * [[Configuration parameters|Randomization parameters]]
+  * [[Grouping randomizers|Grouping Randomizers]]
+  * [[Excluding fields|excluding fields]]
   * [[Supported types|supported-types]]
-  * [[Random Seed|random-seed]]
   * [[Bean Validation Support|bean-validation-support]]
   * [[Spring Support|spring-support]]
 
