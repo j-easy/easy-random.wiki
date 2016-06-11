@@ -6,7 +6,7 @@ You can create your own custom registry by implementing the `RandomizerRegistry`
 
 #### 1. Implicitly with a SPI provider
 
-In this case, just add a jar in the class path specifying the provider implementation in `META-INF/services` and Random Beans will detect it automatically
+In this case, you need to add a jar file in the class path specifying the provider implementation in `META-INF/services` and Random Beans will detect it automatically
 
 #### 2. Explicitly using the `EnhancedRandomBuilder` API
 
