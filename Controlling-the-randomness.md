@@ -58,7 +58,7 @@ class Person {
 }
 ```
 
-Note: `@Randomizer` annotation requires a randomizer with a default constructor. If the randomizer provides constructor with arguments, you can use the `@RandomizerArgument` annotation. You can find an example [here](https://github.com/benas/random-beans/blob/master/random-beans/src/test/java/io/github/benas/randombeans/beans/TestData.java#L33).
+Note: `@Randomizer` annotation requires a randomizer with a default constructor. If the randomizer provides a constructor with arguments, you need to use the `@RandomizerArgument` annotation. You can find an example [here](https://github.com/benas/random-beans/blob/master/random-beans/src/test/java/io/github/benas/randombeans/beans/TestData.java#L33).
 
 #### Or programmatically by registering the randomizer like this:
 
