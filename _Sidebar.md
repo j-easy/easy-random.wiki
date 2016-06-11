@@ -9,7 +9,6 @@
   * [[Randomizer registry|Grouping Randomizers]]
   * [[Field exclusion|excluding fields]]
   * [[Supported types|supported-types]]
-  * [[Classpath Scanning|classpath-scanning]]
   * [[Random Seed|random-seed]]
   * [[Bean Validation Support|bean-validation-support]]
   * [[Spring Support|spring-support]]
