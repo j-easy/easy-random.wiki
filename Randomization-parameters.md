@@ -26,7 +26,7 @@ Setting the `maxStringLength` parameter tells random beans to generate random st
 
 You can use the `charset` parameter to generate random values from the specified `Charset` in all character-based fields, basically strings and characters. This parameter will be applied to all `String` and `Character` fields in the object graph.
 
-### Bounded Date and Time values
+#### Bounded Date and Time values
 
 You can use the `dateRange` and `timeRange` parameters to generate Date and Time values in a given range.
 
