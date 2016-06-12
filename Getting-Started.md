@@ -1,6 +1,6 @@
 ### Prerequisite
 
-Random Beans requires a Java runtime. Here are minimum Java versions for each Random Beans version:
+Random Beans requires a Java runtime. Here are Java versions required for each Random Beans version:
 
 | Random Beans version | Minimum Java version |
 | -------------------- |:--------------------:|
