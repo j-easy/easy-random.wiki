@@ -16,7 +16,7 @@ Stream<Person> persons = randomStreamOf(10, Person.class);
 
 This second static method of the `EnhancedRandom` API generates a stream of random instances of a given type.
 
-# What is this EnhancedRandom API?
+# What is this `EnhancedRandom` API?
 
 The `java.util.Random` API provides 7 methods to generate random data: `nextInt()`, `nextLong()`, `nextDouble()`, `nextFloat()`, `nextBytes()`, `nextBoolean()` and `nextGaussian()`.
 What if you need to generate a random `String`? Or say a random instance of your domain object?
