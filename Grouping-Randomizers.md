@@ -4,7 +4,14 @@ A `RandomizerRegistry` is a logical group of randomizers. A registry holds multi
 
 Internally, all randomizers are grouped into registries. Registries are ordered by priority as follows:
 
-![image](https://cloud.githubusercontent.com/assets/1210553/15643808/99d9811c-264f-11e6-9c3e-b8b6d8802390.png)
+| Registry                         | Priority |
+|:---------------------------------|:---------|
+|InternalRandomizerRegistry        |-5        |
+|TimeRandomizerRegistry            |-4        |
+|JodatimeRandomizerRegistry        |-3        |
+|AnnotationRandomizerRegistry      |-2        |
+|BeanValidationRandomizerRegistry  |-1        |
+|CustomRandomizerRegistry          |0         |
 
 These priorities tell Random Beans the order in which it will use a randomizer for a given field.
 
