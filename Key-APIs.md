@@ -80,4 +80,8 @@ EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder(
 
 This snippet tells Random Beans to use the `NameRandomizer` to generate random values for the field named `name` of type `String` in the `Person` type.
 
+**Note: The field type is mandatory and must be specified otherwise an `IllegalArgumentException` will be thrown for the ambiguous field definition**
+
+#### Built-in randomizers
+
 Random Beans comes with several built-in randomizers for commom attributes such as first name, last name, email, city, country, etc. These randomizers can be found in the [io.github.benas.randombeans.randomizers](https://github.com/benas/random-beans/tree/master/random-beans-randomizers/src/main/java/io/github/benas/randombeans/randomizers) package of the `random-beans-randomizers` module. Of course, as we have just seen, you can provide your custom randomizers and use them with Random Beans.
