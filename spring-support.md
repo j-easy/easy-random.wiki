@@ -77,11 +77,11 @@ If you want to register a custom randomizer for a specific field, you can use th
 
     <!-- declare the custom randomizer bean -->
     <bean id="nameRandomizer" class="io.github.benas.randombeans.spring.RandomizerBean">
-        <property name="type" value="io.github.benas.randombeans.spring.Foo"/>
+        <property name="type" value="com.acme.Person"/>
         <property name="fieldType" value="java.lang.String"/>
         <property name="fieldName" value="name"/>
         <property name="randomizer">
-            <bean class="io.github.benas.randombeans.spring.NameRandomizer"/>
+            <bean class="com.acme.NameRandomizer"/>
         </property>
     </bean>
 
