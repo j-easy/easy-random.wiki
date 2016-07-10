@@ -6,12 +6,13 @@ Internally, all randomizers are grouped into registries. Registries are ordered 
 
 | Registry                         | Priority |
 |:---------------------------------|:---------|
-|InternalRandomizerRegistry        |-5        |
-|TimeRandomizerRegistry            |-4        |
+|InternalRandomizerRegistry        |-4        |
+|TimeRandomizerRegistry            |-3        |
 |JodatimeRandomizerRegistry        |-3        |
-|AnnotationRandomizerRegistry      |-2        |
-|BeanValidationRandomizerRegistry  |-1        |
-|CustomRandomizerRegistry          |0         |
+|BeanValidationRandomizerRegistry  |-2        |
+|AnnotationRandomizerRegistry      |-1        |
+|CustomRandomizerRegistry          |-1        |
+|ExclusionRandomizerRegistry       |0         |
 
 These priorities tell Random Beans the order in which it will use a randomizer for a given field.
 
