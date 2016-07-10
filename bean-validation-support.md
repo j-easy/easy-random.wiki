@@ -26,4 +26,4 @@ Heads up! In order to activate Bean Validation support, you need to add the `ran
 </dependency>
 ```
 
-**Note:** Currently, Random Beans can generate random valid data for all Bean Validation API annotations except `@Pattern` and `@Digits`. Support for these annotations is planned for a future release.
+**Note:** Currently, Random Beans can generate random valid data for all Bean Validation API annotations except `@Digits`. Support for this annotation is planned for a future release.
