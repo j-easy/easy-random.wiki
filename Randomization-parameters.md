@@ -8,6 +8,7 @@ EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .dateRange(today, tomorrow)
    .timeRange(nine, five)
    .scanClasspathForConcreteTypes(true)
+   .overrideDefaultInitialization(true)
    .seed(123L)
    .build();
 ```
@@ -61,3 +62,20 @@ Foo foo = enhancedRandom.nextObject(Foo.class);
 
 In the generated `Foo` instance, the `bar` field will be assigned a random instance of the `ConcreteBar` type.
 Without setting the `scanClasspathForConcreteTypes` parameter, Random Beans will throw an `ObjectGenerationException`
+
+### Override default initialization
+
+By default, Random Beans does not randomise fields that are already initialized:
+
+```java
+public class Bean {
+   Set<String> strings = new HashSet<>();
+   List<Integer> integers = Arrays.asList(1, 2, 3);
+
+   public BeanWithDefaultValues() {
+      integers = Arrays.asList(1, 2, 3);
+   }
+}
+```
+
+If you randomize an instance of this `Bean` class, the `strings` field will be empty, and the `integers` fields will be equal to the list containing 1, 2 and 3. If you want to override this default initialization and randomize these fields, you need to set the `overrideDefaultInitialization` parameter.
