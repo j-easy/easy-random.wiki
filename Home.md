@@ -39,6 +39,7 @@ EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .dateRange(today, tomorrow)
    .timeRange(nine, five)
    .scanClasspathForConcreteTypes(true)
+   .overrideDefaultInitialization(true)
    .seed(123L)
    .build();
 ```
