@@ -30,6 +30,13 @@ Person person = enhancedRandom.nextObject(Person.class);
 // or
 
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
+   .exclude(Integer.class)) // this will exclude all fields of type Integer in the object graph
+   .build();
+Person person = enhancedRandom.nextObject(Person.class);
+
+// or
+
+EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .randomize(FieldDefinitionBuilder.field().named("age").ofType(Integer.class).inClass(Person.class).get(), new SkipRandomizer())
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
