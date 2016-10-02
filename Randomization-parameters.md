@@ -2,8 +2,11 @@ The `EnhancedRandomBuilder` is the main entry point to set all parameters of how
 
 ```java
 EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
+   .minCollectionSize(1)
    .maxCollectionSize(10)
+   .minStringLength(10)
    .maxStringLength(20)
+   .maxObjectPoolSize(100)
    .charset(forName("UTF-8"))
    .dateRange(today, tomorrow)
    .timeRange(nine, five)
@@ -17,11 +20,11 @@ These parameters will be applied to all fields of the object graph.
 
 #### Collection size
 
-The `maxCollectionSize` parameter lets you bound the generated collections size.
+The `minCollectionSize` and `maxCollectionSize` parameter lets you bound the generated collections size.
 
 #### String length
 
-Setting the `maxStringLength` parameter tells random beans to generate random strings with a bounded size.
+Setting the `minStringLength ` and `maxStringLength` parameters tells random beans to generate random strings with a bounded size.
 
 #### Setting the `Charset` parameter
 
@@ -79,3 +82,16 @@ public class Bean {
 ```
 
 If you randomize an instance of this `Bean` class, the `strings` field will be empty, and the `integers` fields will be equal to the list containing 1, 2 and 3. If you want to override this default initialization and randomize these fields, you need to set the `overrideDefaultInitialization` parameter.
+
+### Object pool size
+
+When a type declare a field of the same type, Random Beans will not be able to generate a random object graph due to infinite recursion. Here is an example:
+
+```java
+class Person {
+   private String name;
+   private Person parent;
+}
+```
+
+By default, Random Beans will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`. You can set the object pool size using the `maxObjectPoolSize` parameter.
