@@ -67,7 +67,7 @@ Foo foo = enhancedRandom.nextObject(Foo.class);
 In the generated `Foo` instance, the `bar` field will be assigned a random instance of the `ConcreteBar` type.
 Without setting the `scanClasspathForConcreteTypes` parameter, Random Beans will throw an `ObjectGenerationException`
 
-### Override default initialization
+#### Override default initialization
 
 By default, Random Beans does not randomise fields that are already initialized:
 
@@ -84,7 +84,7 @@ public class Bean {
 
 If you randomize an instance of this `Bean` class, the `strings` field will be empty, and the `integers` fields will be equal to the list containing 1, 2 and 3. If you want to override this default initialization and randomize these fields, you need to set the `overrideDefaultInitialization` parameter.
 
-### Object pool size
+#### Object pool size
 
 When a type declare a field of the same type, Random Beans will not be able to generate a random object graph due to infinite recursion. Here is an example:
 
@@ -97,7 +97,7 @@ class Person {
 
 By default, Random Beans will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`. You can set the object pool size using the `maxObjectPoolSize` parameter.
 
-### Maximum Randomization Depth
+#### Maximum Randomization Depth
 
 The `maxRandomizationDepth` allows you to limit the randomization depth in an object graph. For example, if you have the following classes:
 
