@@ -26,7 +26,7 @@ In order to use Random Beans in your maven based project, add the following depe
 <dependency>
     <groupId>io.github.benas</groupId>
     <artifactId>random-beans</artifactId>
-    <version>3.2.0</version>
+    <version>3.4.0</version>
     <scope>test</scope>
 </dependency>
 ```
