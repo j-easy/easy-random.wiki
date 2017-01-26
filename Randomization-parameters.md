@@ -43,7 +43,7 @@ Using the same seed, each run will produce the same value. This feature is usefu
 
 #### Classpath Scanning
 
-When the target object declares a field of an abstract or interface type, Random Beans will throw an `ObjectGenerationException` saying that it was unable to create a random instance of the abstract/interface type. The `scanClasspathForConcreteTypes` parameter tells Random Beans to scan the classpath and look for a concrete subtype of the abstract/interface field. Let's see a quick example:
+When the target object declares a field of an abstract or interface type, Random Beans will throw an `ObjectGenerationException` saying that it was unable to create a random instance of the abstract/interface type. The `scanClasspathForConcreteTypes` parameter tells Random Beans to scan the classpath and look for a concrete type of the abstract/interface field. Let's see a quick example:
 
 ```java
 abstract class Bar {}
@@ -77,7 +77,7 @@ public class Bean {
    List<Integer> integers = Arrays.asList(1, 2, 3);
 
    public BeanWithDefaultValues() {
-      integers = Arrays.asList(1, 2, 3);
+      
    }
 }
 ```
@@ -86,7 +86,7 @@ If you randomize an instance of this `Bean` class, the `strings` field will be e
 
 #### Object pool size
 
-When a type declare a field of the same type, Random Beans will not be able to generate a random object graph due to infinite recursion. Here is an example:
+When a type declares a field of the same type, Random Beans will not be able to generate a random object graph due to infinite recursion. Here is an example:
 
 ```java
 class Person {
