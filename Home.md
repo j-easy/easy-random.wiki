@@ -33,14 +33,16 @@ parameters to control how random data is generated:
 
 ```java
 EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .maxCollectionSize(10)
-   .maxStringLength(20)
-   .charset(forName("UTF-8"))
-   .dateRange(today, tomorrow)
-   .timeRange(nine, five)
-   .scanClasspathForConcreteTypes(true)
-   .overrideDefaultInitialization(true)
    .seed(123L)
+   .objectPoolSize(100)
+   .randomizationDepth(3)
+   .charset(forName("UTF-8"))
+   .timeRange(nine, five)
+   .dateRange(today, tomorrow)
+   .stringLengthRange(5, 50)
+   .collectionSizeRange(1, 10)
+   .scanClasspathForConcreteTypes(true)
+   .overrideDefaultInitialization(false)
    .build();
 ```
 
