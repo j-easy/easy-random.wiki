@@ -2,30 +2,28 @@ The `EnhancedRandomBuilder` is the main entry point to set all parameters of how
 
 ```java
 EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .minCollectionSize(1)
-   .maxCollectionSize(10)
-   .minStringLength(10)
-   .maxStringLength(20)
-   .maxObjectPoolSize(100)
-   .maxRandomizationDepth(3)
-   .charset(forName("UTF-8"))
-   .dateRange(today, tomorrow)
-   .timeRange(nine, five)
-   .scanClasspathForConcreteTypes(true)
-   .overrideDefaultInitialization(true)
    .seed(123L)
+   .objectPoolSize(100)
+   .randomizationDepth(3)
+   .charset(forName("UTF-8"))
+   .timeRange(nine, five)
+   .dateRange(today, tomorrow)
+   .stringLengthRange(5, 50)
+   .collectionSizeRange(1, 10)
+   .scanClasspathForConcreteTypes(true)
+   .overrideDefaultInitialization(false)
    .build();
 ```
 
 These parameters will be applied to all fields of the object graph.
 
-#### Collection size
+#### Collection size range
 
-The `minCollectionSize` and `maxCollectionSize` parameter lets you bound the generated collections size.
+The `collectionSizeRange` parameter lets you bound the generated collections size.
 
-#### String length
+#### String length range
 
-Setting the `minStringLength ` and `maxStringLength` parameters tells random beans to generate random strings with a bounded size.
+Setting the `stringLengthRange` parameter tells random beans to generate random strings with a bounded size.
 
 #### Setting the `Charset` parameter
 
@@ -95,11 +93,11 @@ class Person {
 }
 ```
 
-By default, Random Beans will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`. You can set the object pool size using the `maxObjectPoolSize` parameter.
+By default, Random Beans will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`. You can set the object pool size using the `objectPoolSize` parameter.
 
-#### Maximum Randomization Depth
+#### Randomization Depth
 
-The `maxRandomizationDepth` allows you to limit the randomization depth in an object graph. For example, if you have the following classes:
+The `randomizationDepth` allows you to limit the randomization depth in an object graph. For example, if you have the following classes:
 
 ```java
 class A {
@@ -111,4 +109,4 @@ class B {
 }
 ```
 
-If you randomize an instance of type `A` with `maxRandomizationDepth = 2`, the `c` field in the generated `B` instance will be null, that is, only the first 2 levels of the object graph are randomized.
+If you randomize an instance of type `A` with `randomizationDepth = 2`, the `c` field in the generated `B` instance will be null, that is, only the first 2 levels of the object graph are randomized.
