@@ -35,7 +35,7 @@ Randomizer<Account> accountRandomizer = new Randomizer<Account>() {
 };
 
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-       .randomize(FieldDefinitionBuilder.field().named("accounts").ofType(Set.class).inClass(Transaction.class), new SetRandomizer<Account>(accountRandomizer))
+       .randomize(FieldDefinitionBuilder.field().named("accounts").ofType(Set.class).inClass(Transaction.class).get(), new SetRandomizer<Account>(accountRandomizer))
 .build();
 
 Transaction transaction = enhancedRandom.nextObject(Transaction.class);
