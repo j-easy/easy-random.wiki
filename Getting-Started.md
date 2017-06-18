@@ -26,12 +26,12 @@ In order to use Random Beans in your maven based project, add the following depe
 <dependency>
     <groupId>io.github.benas</groupId>
     <artifactId>random-beans</artifactId>
-    <version>3.5.0</version>
+    <version>3.7.0</version>
     <scope>test</scope>
 </dependency>
 ```
 
-If you need to use current snapshot version (3.6.0-SNAPSHOT), add the following repository in your `pom.xml`:
+If you need to use current snapshot version (3.8.0-SNAPSHOT), add the following repository in your `pom.xml`:
 
 ```xml
 <repository>
