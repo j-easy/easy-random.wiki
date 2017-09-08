@@ -52,7 +52,7 @@ In most cases, default options are enough and you can use a static import of the
 
 # Why Random Beans ?
 
-Populating a Java object with random data can look easy at first glance, unless your domain model involves many related classes.
+Populating a Java object with random data may look easy at first glance, unless your domain model involves many related classes.
 In the previous example, let's suppose the `Person` type is defined as follows:
 
 ![](https://github.com/benas/random-beans/raw/master/site/person.png)
