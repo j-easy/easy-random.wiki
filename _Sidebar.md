@@ -13,4 +13,6 @@
   * [[Spring Support|spring-support]]
 
 * [[Use cases | use-cases]]
+* [[Known limitations | known-limitations]]
+
   
