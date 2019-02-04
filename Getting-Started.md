@@ -31,7 +31,7 @@ In order to use Random Beans in your maven based project, add the following depe
 </dependency>
 ```
 
-If you want to use the current snapshot version (3.8.0-SNAPSHOT), add the following repository in your `pom.xml`:
+If you want to use the current snapshot version (3.9.0-SNAPSHOT), add the following repository in your `pom.xml`:
 
 ```xml
 <repository>
