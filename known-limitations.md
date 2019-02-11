@@ -9,3 +9,7 @@ Random Beans does not support composite collections like `List<List<String>>` or
 ## Android compatibility
 
 Random Beans is known to not play well with Android. This is due to how Dalvik VM differs from a regular JVM (some Java APIs are missing, byte code difference, etc). More details can be found in the following issues: [#62](https://github.com/benas/random-beans/issues/62), [#270](https://github.com/benas/random-beans/issues/270), [#303](https://github.com/benas/random-beans/issues/303).
+
+## Bean Validation
+
+Random Beans can generate random valid data for all Bean Validation API annotations except for `@Digits`. It should be noted that `@NotEmpty` is supported on `CharSequence` and arrays, but not on generic collections and maps due to type erasure.
