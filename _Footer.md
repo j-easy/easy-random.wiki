@@ -1,1 +1,1 @@
-Random Beans is created by [Mahmoud Ben Hassine](http://benas.github.io) and the [awesome contributors](https://github.com/benas/random-beans#awesome-contributors)
+Random Beans is created by [Mahmoud Ben Hassine](http://benas.github.io) with the help of some [awesome contributors](https://github.com/benas/random-beans#awesome-contributors)!
