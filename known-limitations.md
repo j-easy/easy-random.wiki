@@ -12,4 +12,4 @@ Random Beans is known to not play well with Android. This is due to how Dalvik V
 
 ## Bean Validation
 
-Random Beans can generate random valid data for all Bean Validation API annotations except for `@Digits`. It should be noted that `@NotEmpty` is supported on `CharSequence` and arrays, but not on generic collections and maps due to type erasure.
+Random Beans can generate random valid data for all Bean Validation API annotations except for `@Digits`.
