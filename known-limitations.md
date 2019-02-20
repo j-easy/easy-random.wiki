@@ -12,7 +12,8 @@ Random Beans is known to not play well with Android. This is due to how Dalvik V
 
 ## Bean Validation
 
-Random Beans can generate random valid data for all Bean Validation API annotations except for `@Digits`.
+* Random Beans can generate random valid data for all Bean Validation API annotations except for `@Digits`.
+* Random Beans does not support Meta-annotations. This is due to the fact that it is not possible to "combine" two (or more) randomizers for a single field (in the end, a single randomizer will be selected to randomize each field). Adding support for a meta-annotation can be done manually by registering a custom randomizer using a field definition like: `FieldDefinitionBuilder.field().ofType(MyFieldType.class).isAnnotatedWith(MyMetaAnnotation.class).get()`. 
 
 ## Inner classes and static nested classes
 
