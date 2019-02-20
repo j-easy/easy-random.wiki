@@ -13,3 +13,7 @@ Random Beans is known to not play well with Android. This is due to how Dalvik V
 ## Bean Validation
 
 Random Beans can generate random valid data for all Bean Validation API annotations except for `@Digits`.
+
+## Inner classes and static nested classes
+
+Random Beans is able to randomize inner classes as well as static nested classes. However, the constructor of an inner class will not be called as Random Beans is not be able to get this constructor through reflection. In this case, it will fallback to using Objenesis (which will instantiate the inner class without calling the constructor). So if you have some initialization code in the constructor of an inner class, do not expect it to be called. Otherwise, you need to make your inner class as a static nested class for this to work.
