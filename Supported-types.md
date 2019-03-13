@@ -60,7 +60,9 @@ As of version 3.0, Random Beans supports populating random values for JSR 310 ty
 
 #### 4.2 Joda Time types
 
-As of version 1.2, Random Beans can generate random values for the following [Joda Time](http://www.joda.org/joda-time/) types:
+❗️ Jodatime support has been deprecated in v3.8.0 (See #326) and will be removed in v4.
+
+Random Beans can generate random values for the following [Joda Time](http://www.joda.org/joda-time/) types:
 
 * `org.joda.time.DateTime`
 * `org.joda.time.LocalDate`
