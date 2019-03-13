@@ -12,6 +12,7 @@ EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .collectionSizeRange(1, 10)
    .scanClasspathForConcreteTypes(true)
    .overrideDefaultInitialization(false)
+   .ignoreRandomizationErrors(true)
    .build();
 ```
 
@@ -110,3 +111,8 @@ class B {
 ```
 
 If you randomize an instance of type `A` with `randomizationDepth = 2`, the `c` field in the generated `B` instance will be null, that is, only the first 2 levels of the object graph are randomized.
+
+#### Randomization Errors
+
+By default, when Random Beans is not able to randomize a field or type, it will throw a `ObjectGenerationException`. If you want to silently ignore randomization errors, you can set the `ignoreRandomizationErrors` parameters. With this parameter set, any exception raised during the randomization
+process will be silently ignored and the corresponding field will be set to null.
