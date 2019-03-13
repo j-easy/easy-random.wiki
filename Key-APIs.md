@@ -85,3 +85,14 @@ This snippet tells Random Beans to use the `NameRandomizer` to generate random v
 #### Built-in randomizers
 
 Random Beans comes with several built-in randomizers for commom attributes such as first name, last name, email, city, country, etc. These randomizers can be found in the [io.github.benas.randombeans.randomizers](https://github.com/benas/random-beans/tree/master/random-beans-randomizers/src/main/java/io/github/benas/randombeans/randomizers) package of the `random-beans-randomizers` module. Of course, as we have just seen, you can provide your custom randomizers and use them with Random Beans.
+
+## The `ContextAwareRandomizer` interface
+
+The `ContextAwareRandomizer` extends `Randomizer` by giving access to the `RandomizerContext`. The `RandomizerContext` provides information like:
+
+* The target type being randomized
+* The current object being randomized
+* The current field being randomized
+* etc
+
+A `ContextAwareRandomizer` will get the randomization context injected during the process and will be able to generate random values depending on the context.
