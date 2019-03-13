@@ -1,5 +1,7 @@
 # Spring Support
 
+❗️ Spring Support has been deprecated in v3.8.0 (See #327) and will be removed in v4.
+
 You can use Random Beans in your Spring based application thanks to the built-in  `io.github.benas.randombeans.spring.EnhancedRandomFactoryBean`. This factory bean allows you to create `EnhancedRandom` instances as beans in you Spring's application context.
 
 ### 1. Using default randomizers
