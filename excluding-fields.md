@@ -23,21 +23,21 @@ Person person = enhancedRandom.nextObject(Person.class, "age");
 // or
 
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .exclude(FieldDefinitionBuilder.field().named("age").ofType(Integer.class).inClass(Person.class).get())
+   .exclude(FieldPredicates.named("age").and(FieldPredicates.ofType(Integer.class)).and(FieldPredicates.inClass(Person.class)))
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
 
 // or
 
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .exclude(Integer.class)) // this will exclude all fields of type Integer in the object graph
+   .exclude(FieldPredicates.ofType(Integer.class)) // this will exclude all fields of type Integer in the object graph
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
 
 // or
 
 EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .randomize(FieldDefinitionBuilder.field().named("age").ofType(Integer.class).inClass(Person.class).get(), new SkipRandomizer())
+ .randomize(FieldPredicates.named("age").and(FieldPredicates.ofType(Integer.class)).and(FieldPredicates.inClass(Person.class)), new SkipRandomizer())
    .build();
 Person person = enhancedRandom.nextObject(Person.class);
 ```
