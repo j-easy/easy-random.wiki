@@ -1,7 +1,7 @@
-The `EnhancedRandomBuilder` is the main entry point to set all parameters of how to generate values:
+The `EasyRandomParameters` is the main entry point to set all parameters of how to generate values:
 
 ```java
-EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
+EasyRandomParameters parameters = new EasyRandomParameters()
    .seed(123L)
    .objectPoolSize(100)
    .randomizationDepth(3)
@@ -12,8 +12,7 @@ EnhancedRandom random = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
    .collectionSizeRange(1, 10)
    .scanClasspathForConcreteTypes(true)
    .overrideDefaultInitialization(false)
-   .ignoreRandomizationErrors(true)
-   .build();
+   .ignoreRandomizationErrors(true);
 ```
 
 These parameters will be applied to all fields of the object graph.
@@ -24,7 +23,7 @@ The `collectionSizeRange` parameter lets you bound the generated collections siz
 
 #### String length range
 
-Setting the `stringLengthRange` parameter tells random beans to generate random strings with a bounded size.
+Setting the `stringLengthRange` parameter tells Easy Random to generate random strings with a bounded size.
 
 #### Setting the `Charset` parameter
 
@@ -36,13 +35,14 @@ You can use the `dateRange` and `timeRange` parameters to generate Date and Time
 
 #### Setting the seed parameter
 
-The `EnhancedRandom` API can be configured with a `seed` option in order to generate the same random instances.
+The `EasyRandom` API can be configured with a `seed` option in order to generate the same random instances.
 
 Using the same seed, each run will produce the same value. This feature is useful when you want stable random values across JVM restarts (in tests for instances).
 
 #### Classpath Scanning
 
-When the target object declares a field of an abstract or interface type, Random Beans will throw an `ObjectGenerationException` saying that it was unable to create a random instance of the abstract/interface type. The `scanClasspathForConcreteTypes` parameter tells Random Beans to scan the classpath and look for a concrete type of the abstract/interface field. Let's see a quick example:
+When the target object declares a field of an abstract or interface type, Easy Random will throw an `ObjectGenerationException` saying that it was unable to create a random instance of the abstract/interface type.
+The `scanClasspathForConcreteTypes` parameter tells Easy Random to scan the classpath and look for a concrete type of the abstract/interface field. Let's see a quick example:
 
 ```java
 abstract class Bar {}
@@ -57,18 +57,17 @@ class Foo {
 Let's try to generate a random instance of type `Foo`:
 
 ```java
-EnhancedRandom enhancedRandom = EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
-   .scanClasspathForConcreteTypes(true)
-   .build();
-Foo foo = enhancedRandom.nextObject(Foo.class);
+EasyRandomParameters parameters = new EasyRandomParameters() .scanClasspathForConcreteTypes(true);
+EasyRandom easyRandom = new EasyRandom(parameters);
+Foo foo = easyRandom.nextObject(Foo.class);
 ```
 
 In the generated `Foo` instance, the `bar` field will be assigned a random instance of the `ConcreteBar` type.
-Without setting the `scanClasspathForConcreteTypes` parameter, Random Beans will throw an `ObjectGenerationException`
+Without setting the `scanClasspathForConcreteTypes` parameter, Easy Random will throw an `ObjectGenerationException`
 
 #### Override default initialization
 
-By default, Random Beans does not randomise fields that are already initialized:
+By default, Easy Random does not randomise fields that are already initialized:
 
 ```java
 public class Bean {
@@ -81,11 +80,12 @@ public class Bean {
 }
 ```
 
-If you randomize an instance of this `Bean` class, the `strings` field will be empty, and the `integers` fields will be equal to the list containing 1, 2 and 3. If you want to override this default initialization and randomize these fields, you need to set the `overrideDefaultInitialization` parameter.
+If you randomize an instance of this `Bean` class, the `strings` field will be empty, and the `integers` fields will be equal to the list containing 1, 2 and 3.
+If you want to override this default initialization and randomize these fields, you need to set the `overrideDefaultInitialization` parameter.
 
 #### Object pool size
 
-When a type declares a field of the same type, Random Beans will not be able to generate a random object graph due to infinite recursion. Here is an example:
+When a type declares a field of the same type, Easy Random will not be able to generate a random object graph due to infinite recursion. Here is an example:
 
 ```java
 class Person {
@@ -94,7 +94,8 @@ class Person {
 }
 ```
 
-By default, Random Beans will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`. You can set the object pool size using the `objectPoolSize` parameter.
+By default, Easy Random will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`.
+You can set the object pool size using the `objectPoolSize` parameter.
 
 #### Randomization Depth
 
@@ -114,5 +115,5 @@ If you randomize an instance of type `A` with `randomizationDepth = 2`, the `c` 
 
 #### Randomization Errors
 
-By default, when Random Beans is not able to randomize a field or type, it will throw a `ObjectGenerationException`. If you want to silently ignore randomization errors, you can set the `ignoreRandomizationErrors` parameters. With this parameter set, any exception raised during the randomization
-process will be silently ignored and the corresponding field will be set to null.
+By default, when Easy Random is not able to randomize a field or type, it will throw a `ObjectGenerationException`. If you want to silently ignore randomization errors, you can set the `ignoreRandomizationErrors` parameter.
+With this parameter set, any exception raised during the randomization process will be silently ignored and the corresponding field will be set to null.

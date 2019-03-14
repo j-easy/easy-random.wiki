@@ -1,32 +1,33 @@
 ### Prerequisite
 
-Random Beans requires a Java runtime. Here are Java versions required for each Random Beans version:
+Easy Random requires a Java runtime. Here are Java versions required for each Easy Random version:
 
-| Random Beans version | Minimum Java version |
+| Easy Random version  | Minimum Java version |
 | -------------------- |:--------------------:|
 | 1.x                  | 1.6                  |
 | 2.x                  | 1.7                  |
 | 3.x                  | 1.8                  |
+| 4.x                  | 1.8                  |
 
 ### Build instructions
 
-To build Random Beans from sources, you need to have git and maven installed and set up.
+To build Easy Random from sources, you need to have git and maven installed and set up.
 
 Please follow these instructions :
 
-* `$>git clone https://github.com/benas/random-beans.git`
-* `$>cd random-beans`
+* `$>git clone https://github.com/j-easy/easy-random.git`
+* `$>cd easy-random`
 * `$>mvn install`
 
 ### Maven usage
 
-In order to use Random Beans in your maven based project, add the following dependency to your `pom.xml` :
+In order to use Easy Random in your maven based project, add the following dependency to your `pom.xml` :
 
 ```xml
 <dependency>
-    <groupId>io.github.benas</groupId>
-    <artifactId>random-beans</artifactId>
-    <version>3.9.0</version>
+    <groupId>org.jeasy</groupId>
+    <artifactId>easy-random-core</artifactId>
+    <version>4.0.0</version> <!-- not released yet! -->
     <scope>test</scope>
 </dependency>
 ```

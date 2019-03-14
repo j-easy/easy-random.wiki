@@ -1,6 +1,6 @@
 # Bean Validation support
 
-Random Beans can introspect fields annotated with [Bean Validation API](http://www.beanvalidation.org) annotations and generate random values according to declared validation constraints. Let's see an example, here is a `Person` class:
+Easy Random can introspect fields annotated with [Bean Validation API](http://www.beanvalidation.org) annotations and generate random values according to declared validation constraints. Let's see an example, here is a `Person` class:
 
 ```java
 public class Person {
@@ -14,16 +14,16 @@ public class Person {
 }
 ```
 
-If you populate a `Person` bean using Random Beans, the generated value for `birthDate` field will be a random date **in the past**. This feature allows you to generate **valid** random data according to constraints already defined on your beans.
+If you populate a `Person` bean using Easy Random, the generated value for `birthDate` field will be a random date **in the past**. This feature allows you to generate **valid** random data according to constraints already defined on your beans.
 
-Heads up! In order to activate Bean Validation support, you need to add the `random-beans-validation` dependency to your project:
+Heads up! In order to activate Bean Validation support, you need to add the `easy-random-bean-validation` dependency to your project:
 
 ```xml
 <dependency>
-   <groupId>io.github.benas</groupId>
-   <artifactId>random-beans-validation</artifactId>
+   <groupId>org.jeasy</groupId>
+   <artifactId>easy-random-bean-validation</artifactId>
    <version>${latest.version}</version>
 </dependency>
 ```
 
-**Note:** Currently, Random Beans can generate random valid data for all Bean Validation API annotations except `@Digits`. Support for this annotation is planned for a future release.
+**Note:** Currently, Easy Random can generate random valid data for all Bean Validation API annotations except `@Digits`. Support for this annotation is planned for a future release.
