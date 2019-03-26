@@ -35,9 +35,9 @@ You can use the `dateRange` and `timeRange` parameters to generate Date and Time
 
 #### Setting the seed parameter
 
-The `EasyRandom` API can be configured with a `seed` option in order to generate the same random instances.
+`EasyRandom` can be configured with a `seed` in order to generate the same random instances.
 
-Using the same seed, each run will produce the same value. This feature is useful when you want stable random values across JVM restarts (in tests for instances).
+Using the same seed, each run will produce the same value. This feature is useful when you want stable random values across JVM restarts (for repeatable tests for instance).
 
 #### Classpath Scanning
 
