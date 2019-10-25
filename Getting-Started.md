@@ -32,7 +32,7 @@ In order to use Easy Random in your maven based project, add the following depen
 </dependency>
 ```
 
-If you want to use the current snapshot version (`4.0.1-SNAPSHOT`), add the following repository in your `pom.xml`:
+If you want to use the current snapshot version (`4.1.0-SNAPSHOT`), add the following repository in your `pom.xml`:
 
 ```xml
 <repository>
