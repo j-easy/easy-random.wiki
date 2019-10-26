@@ -1,9 +1,9 @@
-## Beans with no default constructor
+## Types with no default constructor
 
-Easy Random is designed to generate random Java Beans. By definition, A Java Bean should provide a default constructor. If the target type does not provide a default constructor, Easy Random will still try to generate a random instance, but this is not guaranteed to work in all cases. In fact, Easy Random will fall back to objenesis for object creation by default (this can be customized by providing a custom `ObjectFactory`) which bypasses any constrcutor.. This results in a couple of unexpected side effects:
+Easy Random is designed to generate random Java Beans. By definition, A Java Bean should provide a default constructor. If the target type does not provide a default constructor, Easy Random will still try to generate a random instance of it, but this is not guaranteed to work in all cases. In fact, Easy Random will fall back to objenesis for object creation (this can be customized by providing a custom `ObjectFactory`) which bypasses any constrcutor.. This results in a couple of un-expected side effects:
 
 * initialization code within constructors is not called
-* default initialization of fields is overridden even if `overrideDefaultInitialization=false` is not 
+* default initialization of fields is overridden even if `overrideDefaultInitialization=false` (See #228) 
 
 ## Type erasure
 
