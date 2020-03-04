@@ -27,12 +27,12 @@ In order to use Easy Random in your maven based project, add the following depen
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-random-core</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
     <scope>test</scope>
 </dependency>
 ```
 
-If you want to use the current snapshot version (`4.1.0-SNAPSHOT`), add the following repository in your `pom.xml`:
+If you want to use the current snapshot version (`4.2.0-SNAPSHOT`), add the following repository in your `pom.xml`:
 
 ```xml
 <repository>
