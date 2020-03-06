@@ -10,7 +10,7 @@ Easy Random is designed to generate random Java Beans. By definition, A Java Bea
 Easy Random uses the Java Reflection API to introspect the bean type at runtime and generate random data accordingly.
 There are some cases where Easy Random is *not* able to get the information required about a class or a field type at runtime.
 The most obvious use case is generic types (and custom types that extend them). Due to type erasure, generic types are erased at runtime and Easy Random is just unable to get this information.
-Some related issues to this use case: [#19](https://github.com/j-easy/easy-random/issues/19), [#242](https://github.com/j-easy/easy-random/issues/242), [#311](https://github.com/j-easy/easy-random/issues/311), [#375](https://github.com/j-easy/easy-random/issues/375).
+Some related issues to this use case: [#19](https://github.com/j-easy/easy-random/issues/19), [#242](https://github.com/j-easy/easy-random/issues/242), [#311](https://github.com/j-easy/easy-random/issues/311), [#375](https://github.com/j-easy/easy-random/issues/375), [#380](https://github.com/j-easy/easy-random/issues/380).
 The suggested way to work around this limitation is to register a custom randomizer for the specific type.
 
 ## Composite collections
