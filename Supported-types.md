@@ -6,8 +6,7 @@ By default, Easy Random can generate random values for all Java built-in types (
 
 ### 2. Enumeration types
 
-Enumeration types are also supported. In the [previous example](https://github.com/j-easy/easy-random/wiki), Easy Random generated random values for enum type `Gender`.
-Easy Random will pick up a random value from the enumeration values and set it to the field of the enumeration type.
+Enumeration types are also supported. Easy Random will pick up a random value from the enumeration values and set it to the field of the enumeration type.
 
 ### 3. Arrays and Collection types
 
@@ -55,4 +54,4 @@ You can use these collection randomizers with a delegate randomizer in which you
 
 ### 4. Date and Time types
 
-As of version 3.0, Easy Random supports populating random values for JSR 310 types.
+Easy Random supports date types defined in the `java.util` package. As of version 3.0, it added support for `java.time` (JSR 310) types as well. However, `javax.xml.datatype` types (namely `Duration` and `XMLGregorianCalendar`) are not supported, you can use a custom randomizers for these types.
