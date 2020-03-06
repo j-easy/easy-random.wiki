@@ -1,7 +1,6 @@
 ### The `RandomizerRegistry` interface
 
-A `RandomizerRegistry` is a logical group of randomizers. A registry holds multiple randomizers targeted to a specific types support.
-The `TimeRandomizerRegistry` is such an example, it groups all randomizers that support Java 8 Date and Time types (JSR 310).
+A `RandomizerRegistry` is a logical group of randomizers. A registry holds multiple randomizers targeted at a specific group of types. The `TimeRandomizerRegistry` is such an example, it groups all randomizers that support Java 8 Date and Time types (JSR 310).
 
 Internally, all randomizers are grouped into registries. Registries are ordered by priority as follows:
 
@@ -15,7 +14,7 @@ Internally, all randomizers are grouped into registries. Registries are ordered 
 |CustomRandomizerRegistry          |-1        |
 |ExclusionRandomizerRegistry       |0         |
 
-These priorities tell Easy Random the order in which it will use a randomizer for a given field.
+These priorities tell Easy Random the order in which it will use a randomizer for a given field or type.
 
 You can create your own custom registry by implementing the `RandomizerRegistry` interface. Then, you can register it either:
 
