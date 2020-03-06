@@ -67,7 +67,7 @@ for (int i = 0; i < 1000; i++) {
 writer.close();
 ```
 
-The `Utils.toCSV()` would write a person as a CSV record that is written to the output file. This could be also marshalling a `Person` object to XML or JSON using your favorite framework.
+The `Utils.toCSV()` would write a person as a CSV record that is written to the output file. This could be also marshalling a `Person` object to XML or JSON using your favorite framework/tool.
 
 ## 4. Other use cases
 
