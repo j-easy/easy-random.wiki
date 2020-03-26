@@ -28,7 +28,7 @@ More details can be found in the following issues: [#62](https://github.com/j-ea
 
 * Easy Random can generate random valid data for all Bean Validation API annotations except for `@Digits`.
 * Easy Random does not support Meta-annotations. This is due to the fact that it is not possible to "combine" two (or more) randomizers for a single field (in the end, a single randomizer will be selected to randomize each field). Adding support for a meta-annotation can be done manually by registering a custom randomizer using a field definition like: `FieldPredicates.ofType(MyFieldType.class).and(FieldPredicates.isAnnotatedWith(MyMetaAnnotation.class))`.
-* Due to type erasure, Easy Random is not able to introspect and hence generate valid data for annotated parametrized types like `Set<@Size(min = 1, max = 10) String> listOfStrings;` (see #372). A custom randomizer should be used for such fields.
+* Due to type erasure, Easy Random is not able to introspect and hence generate valid data for annotated parametrized types like `Set<@Size(min = 1, max = 10) String> listOfStrings;` (see [#372](https://github.com/j-easy/easy-random/issues/372)). A custom randomizer should be used for such fields.
 
 ## Inner classes and static nested classes
 
