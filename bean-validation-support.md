@@ -14,9 +14,11 @@ public class Person {
 }
 ```
 
-If you populate a `Person` bean using Easy Random, the generated value for `birthDate` field will be a random date **in the past**. This feature allows you to generate **valid** random data according to constraints already defined on your beans. It should be noted that bean validation constraints will take precedence over custom randomizers (this means in the previous example, `birthDate` will still be randomized with a date in the past even if a custom `Date` randomizer that generates dates in the future is registered).
+If you populate a `Person` bean using Easy Random, the generated value for `birthDate` field will be a random date **in the past**. This feature allows you to generate **valid** random data according to constraints already defined on your beans. 
 
-Heads up! In order to activate Bean Validation support, you need to add the `easy-random-bean-validation` dependency to your project:
+Heads up: Bean validation constraints will take precedence over custom randomizers (this means in the previous example, `birthDate` will still be randomized with a date in the past even if a custom `Date` randomizer that generates dates in the future is registered).
+
+In order to activate Bean Validation support, you need to add the `easy-random-bean-validation` dependency to your project:
 
 ```xml
 <dependency>
