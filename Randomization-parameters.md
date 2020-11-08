@@ -12,7 +12,8 @@ EasyRandomParameters parameters = new EasyRandomParameters()
    .collectionSizeRange(1, 10)
    .scanClasspathForConcreteTypes(true)
    .overrideDefaultInitialization(false)
-   .ignoreRandomizationErrors(true);
+   .ignoreRandomizationErrors(true)
+   .bypassSetters(true);
 ```
 
 These parameters will be applied to all fields of the object graph.
@@ -117,3 +118,7 @@ If you randomize an instance of type `A` with `randomizationDepth = 2`, the `c` 
 
 By default, when Easy Random is not able to randomize a field or type, it will throw a `ObjectGenerationException`. If you want to silently ignore randomization errors, you can set the `ignoreRandomizationErrors` parameter.
 With this parameter set, any exception raised during the randomization process will be silently ignored and the corresponding field will be set to null.
+
+#### Bypassing setters
+
+This flag allows you to bypass setters (if any) and use reflection directly instead. `False` by default.
