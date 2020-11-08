@@ -7,11 +7,17 @@ Easy Random is designed to generate random Java Beans. By definition, A Java Bea
 
 ## Type erasure
 
-Easy Random uses the Java Reflection API to introspect the bean type at runtime and generate random data accordingly.
-There are some cases where Easy Random is *not* able to get the information required about a class or a field type at runtime.
-The most obvious use case is generic types (and custom types that extend them). Due to type erasure, generic types are erased at runtime and Easy Random is just unable to get this information.
-Some related issues to this use case: [#19](https://github.com/j-easy/easy-random/issues/19), [#242](https://github.com/j-easy/easy-random/issues/242), [#311](https://github.com/j-easy/easy-random/issues/311), [#375](https://github.com/j-easy/easy-random/issues/375), [#380](https://github.com/j-easy/easy-random/issues/380).
-The suggested way to work around this limitation is to register a custom randomizer for the specific type.
+Easy Random uses the Java Reflection API to introspect object types at runtime and generate random data accordingly. Due to type erasure, there are some cases where Easy Random is **not** able to get the information required about a class or a field type at runtime. That said, it will still try to get the generic type information from the hierarchy. As of v4.3, Easy Random added support for common uses cases when a field is generic, like in the following example:
+
+```java
+class A<T> {
+   T t;
+}
+class B extends A<String>{}
+class C extends C<Long>{}
+```
+
+In this example, Easy Random is able to generate random instances of `B` and `C` with the corresponding type of field `t`. However, it does not support complex types hierarchies with complex generic type definitions like `class D extends A<Map<String, List<String>>`. In these cases, you need to use a custom randomizer for those types.
 
 ## Composite collections
 
@@ -32,7 +38,4 @@ More details can be found in the following issues: [#62](https://github.com/j-ea
 
 ## Inner classes and static nested classes
 
-Easy Random is able to randomize inner classes as well as static nested classes. However, the constructor of an inner class will not be called as Easy Random is not be able to get this constructor through reflection.
-In this case, it will fallback to using Objenesis (which will instantiate the inner class without calling the constructor).
-So if you have some initialization code in the constructor of an inner class, do not expect it to be called.
-Otherwise, you need to make your inner class as a static nested class for this to work. For more details, take a look at [issue #268](https://github.com/j-easy/easy-random/issues/268).
+Easy Random is able to randomize inner classes as well as static nested classes. However, the constructor of an inner class will not be called as Easy Random is not be able to get this constructor through reflection. In this case, it will fallback to using `Objenesis` (which will instantiate the inner class **without** calling the constructor). So if you have some initialization code in the constructor of an inner class, do not expect it to be called. Otherwise, you need to make your inner class as a static nested class for this to work. For more details, take a look at [issue #268](https://github.com/j-easy/easy-random/issues/268).
