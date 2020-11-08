@@ -2,7 +2,7 @@
 
 You can exclude fields from being populated in two ways:
 
-#### Either declaratively with the `@Exclude` annotation
+#### Either declaratively with the `@Exclude` annotation:
 
 ```java
 class Person {
