@@ -1,6 +1,6 @@
 # Use cases
 
-The are many use cases where Easy Random can be useful to generate random data.
+There are many use cases where Easy Random can be useful to generate random data.
 
 ## 1. Generating test fixtures
 
