@@ -6,7 +6,7 @@ By default, Easy Random can generate random values for all Java built-in types (
 
 ### 2. Enumeration types
 
-Enumeration types are also supported. Easy Random will pick up a random value from the enumeration values and set it to the field of the enumeration type.
+Enumeration types are also supported. Easy Random will pick up a random value from the enumeration's values and set it to the field of the enumeration type.
 
 ### 3. Arrays and Collection types
 
