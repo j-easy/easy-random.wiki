@@ -8,6 +8,7 @@ Easy Random requires a Java runtime. Here are Java versions required for each Ea
 | 2.x                  | 1.7                  |
 | 3.x                  | 1.8                  |
 | 4.x                  | 1.8                  |
+| 5.x                  | 11                   |
 
 ### Build instructions
 
@@ -27,12 +28,12 @@ In order to use Easy Random in your maven based project, add the following depen
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-random-core</artifactId>
-    <version>4.3.0</version>
+    <version>5.0.0</version>
     <scope>test</scope>
 </dependency>
 ```
 
-If you want to use the current snapshot version (`5.0.0-SNAPSHOT`), add the following repository in your `pom.xml`:
+If you want to use the current snapshot version (`5.0.1-SNAPSHOT`), add the following repository in your `pom.xml`:
 
 ```xml
 <repository>
