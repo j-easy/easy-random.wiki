@@ -61,7 +61,7 @@ void testParametersPrecedence() {
 }
 ```
 
-### Annotation support
+### Supported annotations
 
 Easy Random can generate random valid data for all Bean Validation API annotations except `@Digits`. There is **no** plan to support this annotation in a future release, you should use a custom randomizer for fields annotated with `@Digits`.
 
