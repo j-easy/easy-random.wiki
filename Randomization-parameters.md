@@ -95,8 +95,9 @@ class Person {
 }
 ```
 
-By default, Easy Random will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`.
-You can set the object pool size using the `objectPoolSize` parameter.
+By default, Easy Random will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`. You can set the object pool size using the `objectPoolSize` parameter.
+
+**Heads up:** If you want to disable caching, you need to set the object pool size to a sufficiently large value.
 
 #### Randomization Depth
 
