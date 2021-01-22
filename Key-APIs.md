@@ -1,7 +1,21 @@
 ## The `EasyRandom` class
 
 The key API of Easy Random is the [EasyRandom](https://github.com/j-easy/easy-random/blob/master/easy-random-core/src/main/java/org/jeasy/random/EasyRandom.java) class.
-You can generate a random instance of any Java type using the `nextObject(Class type)` method. Easy Random will introspect your object type hierarchy, generate an instance for each nested bean and populate it with random data.
+You can generate a random instance of any Java type using the `nextObject(Class type)` method. Easy Random will introspect your object type hierarchy/graph, generate an instance of each nested object and populate it with random data. Easy Random is designed as an extension of `java.util.Random` with the additional `nextObject` method, which means you can use it as a `java.util.Random` (or a replacement of it) without the additional capabilities. Here is an example to show that:
+
+```java
+@Test
+void testRandomAndEasyRandom() {
+    // given
+    Random random = new Random(10L);
+    EasyRandom easyRandom = new EasyRandom(new EasyRandomParameters().seed(10L));
+    // when
+    long long1 = random.nextLong();
+    long long2 = easyRandom.nextLong();
+    // then
+    Assertions.assertThat(long1).isEqualTo(long2);
+}
+```
 
 ## The `Randomizer` interface
 
