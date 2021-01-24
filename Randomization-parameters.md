@@ -95,9 +95,9 @@ class Person {
 }
 ```
 
-By default, Easy Random will generate at most 10 objects of type `Person`. After that, it will reuse same objects from the pool for any field of type `Person`. You can set the object pool size using the `objectPoolSize` parameter.
+To avoid infinite recursion, Easy Random provides the `objectPoolSize` parameter. This parameter limits the number of objects generated and acts a cache (but is not a real cache like ehcache or memcached). By default, the size of the object pool is equal to 10. This means in the previous example, Easy Random will generate at most 10 objects of type `Person`. After that, it will reuse the same objects from the pool for any field of type `Person` in the object graph. This parameter can also improve the performance of the randomization process for large object graphs.
 
-**Heads up:** If you don't want to re-use already generated objects from the pool (ie always generate new objects), you need to set the object pool size to a sufficiently large value.
+**Heads up:** If you want to always generate distinct objects (ie not re-use objects from the pool), you need to set the object pool size to a sufficiently large value. Obviously, this is only possible up to a certain limit, otherwise Easy Random won't be able to solve the initial infinite recursion problem.
 
 #### Randomization Depth
 
