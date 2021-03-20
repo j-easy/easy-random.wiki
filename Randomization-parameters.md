@@ -58,13 +58,15 @@ class Foo {
 Let's try to generate a random instance of type `Foo`:
 
 ```java
-EasyRandomParameters parameters = new EasyRandomParameters() .scanClasspathForConcreteTypes(true);
+EasyRandomParameters parameters = new EasyRandomParameters().scanClasspathForConcreteTypes(true);
 EasyRandom easyRandom = new EasyRandom(parameters);
 Foo foo = easyRandom.nextObject(Foo.class);
 ```
 
 In the generated `Foo` instance, the `bar` field will be assigned a random instance of the `ConcreteBar` type.
 Without setting the `scanClasspathForConcreteTypes` parameter, Easy Random will throw an `ObjectGenerationException`
+
+**Heads up:** Please note that Easy Random will be in best effort mode when this parameter is activated. If a concrete type is found in the classpath, it is not guaranteed that Easy Random will be able to randomize it, in which case it will still throw an exception. In this case, you need to provide a custom randomizer for the abstract/interface type.
 
 #### Override default initialization
 
