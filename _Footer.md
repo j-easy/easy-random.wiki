@@ -1,1 +1,1 @@
-Easy Random is created by [Mahmoud Ben Hassine](http://benas.github.io) with the help of some [awesome contributors](https://github.com/j-easy/easy-random#awesome-contributors)!
+Easy Random is created by [Mahmoud Ben Hassine](http://fmbenhassine.github.io) with the help of some [awesome contributors](https://github.com/j-easy/easy-random#awesome-contributors)!
