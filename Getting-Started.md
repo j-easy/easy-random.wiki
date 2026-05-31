@@ -4,12 +4,12 @@ Easy Random requires a Java runtime. Here are Java versions required for each Ea
 
 | Easy Random version  | Minimum Java version |
 | -------------------- |:--------------------:|
-| 1.x                  | 1.6                  |
-| 2.x                  | 1.7                  |
-| 3.x                  | 1.8                  |
-| 4.x                  | 1.8                  |
-| 5.x                  | 11                   |
 | 6.x                  | 17                   |
+| 5.x                  | 11                   |
+| 4.x                  | 1.8                  |
+| 3.x                  | 1.8                  |
+| 2.x                  | 1.7                  |
+| 1.x                  | 1.6                  |
 
 ### Build instructions
 
