@@ -29,7 +29,7 @@ In order to use Easy Random in your maven based project, add the following depen
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-random</artifactId>
-    <version>6.0.0</version>
+    <version>6.0.1</version>
     <scope>test</scope>
 </dependency>
 ```

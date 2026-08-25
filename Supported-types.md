@@ -55,3 +55,13 @@ You can use these collection randomizers with a delegate randomizer in which you
 ### 4. Date and Time types
 
 Easy Random supports date types defined in the `java.util` package. As of version 3.0, it added support for `java.time` (JSR 310) types as well. However, `javax.xml.datatype` types (namely `Duration` and `XMLGregorianCalendar`) are not supported, you can use a custom randomizers for these types.
+
+### 5. Java records
+
+Java records are supported. Easy Random generates a value for each record component and invokes the record's canonical constructor:
+
+```java
+record Person(Long id, String name) {}
+
+Person person = new EasyRandom().nextObject(Person.class);
+```

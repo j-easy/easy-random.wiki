@@ -9,9 +9,6 @@
   * [[Grouping randomizers|Grouping Randomizers]]
   * [[Excluding fields|excluding fields]]
   * [[Supported types|supported-types]]
-  * [[Bean Validation Support|bean-validation-support]]
 
 * [[Use cases | use-cases]]
 * [[Known limitations | known-limitations]]
-
-  

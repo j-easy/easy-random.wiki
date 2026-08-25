@@ -30,12 +30,6 @@ It is always possible to register a custom (collection) randomizer for such type
 Easy Random is known to not play well with Android. This is due to how Dalvik VM differs from a regular JVM (some Java APIs are missing, byte code difference, etc).
 More details can be found in the following issues: [#62](https://github.com/j-easy/easy-random/issues/62), [#270](https://github.com/j-easy/easy-random/issues/270), [#303](https://github.com/j-easy/easy-random/issues/303).
 
-## Bean Validation
-
-* Easy Random can generate random valid data for all Bean Validation API annotations except for `@Digits`.
-* Easy Random does not support Meta-annotations. This is due to the fact that it is not possible to "combine" two (or more) randomizers for a single field (in the end, a single randomizer will be selected to randomize each field). Adding support for a meta-annotation can be done manually by registering a custom randomizer using a field definition like: `FieldPredicates.ofType(MyFieldType.class).and(FieldPredicates.isAnnotatedWith(MyMetaAnnotation.class))`
-* Due to type erasure, Easy Random is not able to introspect and hence generate valid data for annotated parametrized types like `Set<@Size(min = 1, max = 10) String> listOfStrings;` (see [#372](https://github.com/j-easy/easy-random/issues/372)). A custom randomizer should be used for such fields.
-
 ## Inner classes and static nested classes
 
 Easy Random is able to randomize inner classes as well as static nested classes. However, the constructor of an inner class will not be called as Easy Random is not be able to get this constructor through reflection. In this case, it will fallback to using `Objenesis` (which will instantiate the inner class **without** calling the constructor). So if you have some initialization code in the constructor of an inner class, do not expect it to be called. Otherwise, you need to make your inner class as a static nested class for this to work. For more details, take a look at [issue #268](https://github.com/j-easy/easy-random/issues/268).

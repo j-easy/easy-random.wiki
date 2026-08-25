@@ -8,8 +8,6 @@ Internally, all randomizers are grouped into registries. Registries are ordered 
 |:---------------------------------|:---------|
 |InternalRandomizerRegistry        |-4        |
 |TimeRandomizerRegistry            |-3        |
-|JodatimeRandomizerRegistry        |-3        |
-|BeanValidationRandomizerRegistry  |-2        |
 |AnnotationRandomizerRegistry      |-1        |
 |CustomRandomizerRegistry          |-1        |
 |ExclusionRandomizerRegistry       |0         |
@@ -33,3 +31,13 @@ EasyRandom easyRandom = new EasyRandom(parameters);
 Finally, you need to set the priority of your registry by annotating your implementation class with `@Priority`.
 This annotation takes the priority of your registry as attribute.
 The priority of your registry should start form value `1` (higher values for higher priorities).
+
+### Ordering custom randomizers
+
+When multiple user-defined field randomizers match the same field, Easy Random uses them in registration order. The first matching randomizer wins, so register the most specific one first:
+
+```java
+EasyRandomParameters parameters = new EasyRandomParameters()
+   .randomize(FieldPredicates.named("email"), new EmailRandomizer())
+   .randomize(String.class, new StringRandomizer());
+```

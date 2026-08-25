@@ -1,6 +1,6 @@
 ## The `EasyRandom` class
 
-The key API of Easy Random is the [EasyRandom](https://github.com/j-easy/easy-random/blob/master/easy-random-core/src/main/java/org/jeasy/random/EasyRandom.java) class.
+The key API of Easy Random is the [EasyRandom](https://github.com/j-easy/easy-random/blob/main/src/main/java/org/jeasy/random/EasyRandom.java) class.
 You can generate a random instance of any Java type using the `nextObject(Class type)` method. Easy Random will introspect your object type hierarchy/graph, generate an instance of each nested object and populate it with random data. Easy Random is designed as an extension of `java.util.Random` with the additional `nextObject` method, which means you can use it as a `java.util.Random` (or a replacement of it) without the additional capabilities. Here is an example to show that:
 
 ```java
@@ -80,14 +80,13 @@ class Person {
 
 Note: `@Randomizer` annotation requires a randomizer with a default constructor.
 If the randomizer provides a constructor with arguments, you need to use the `@RandomizerArgument` annotation.
-You can find an example [here](https://github.com/j-easy/easy-random/blob/master/easy-random-core/src/test/java/org/jeasy/random/beans/TestData.java).
+You can find an example [here](https://github.com/j-easy/easy-random/blob/main/src/test/java/org/jeasy/random/beans/TestData.java).
 
 #### Or programmatically by registering the randomizer like this:
 
 ```java
 EasyRandomParameters parameters = new EasyRandomParameters()
-   .randomize(FieldPredicates.named("name").and(FieldPredicates.ofType(Integer.class)).and(FieldPredicates.inClass(Person.class)), new NameRandomizer())
-   .build();
+   .randomize(FieldPredicates.named("name").and(FieldPredicates.ofType(String.class)).and(FieldPredicates.inClass(Person.class)), new NameRandomizer());
 ```
 
 This snippet tells Easy Random to use the `NameRandomizer` to generate random values for the field named `name` of type `String` in the `Person` type.
@@ -97,7 +96,7 @@ This snippet tells Easy Random to use the `NameRandomizer` to generate random va
 #### Built-in randomizers
 
 Easy Random comes with several built-in randomizers for commom attributes such as first name, last name, email, city, country, etc.
-These randomizers can be found in the [org.jeasy.random.randomizers](https://github.com/j-easy/easy-random/tree/master/easy-random-randomizers/src/main/java/org/jeasy/random/randomizers) package of the `easy-random-randomizers` module.
+These randomizers can be found in the [org.jeasy.random.randomizers](https://github.com/j-easy/easy-random/tree/main/src/main/java/org/jeasy/random/randomizers) package of the `easy-random` artifact.
 Of course, as we have just seen, you can provide your custom randomizers and use them with Easy Random.
 
 ## The `ContextAwareRandomizer` interface

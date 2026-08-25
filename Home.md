@@ -1,6 +1,6 @@
 # What is Easy Random ?
 
-Easy Random is a library that generates random Java beans. Let's say you have a class `Person` and you want to generate a random instance of it, here we go:
+Easy Random is a library that generates random Java objects, including Java records. Let's say you have a class `Person` and you want to generate a random instance of it, here we go:
 
 ```java
 EasyRandom easyRandom = new EasyRandom();
@@ -40,15 +40,14 @@ For more details about these parameters, please refer to the [configuration para
 
 In most cases, default options are enough and you can use the default constructor of `EasyRandom`.
 
-Easy Random allows you to control how to generate random data through the [`org.jeasy.random.api.Randomizer`](https://github.com/j-easy/easy-random/blob/master/easy-random-core/src/main/java/org/jeasy/random/api/Randomizer.java) interface
+Easy Random allows you to control how to generate random data through the [`org.jeasy.random.api.Randomizer`](https://github.com/j-easy/easy-random/blob/main/src/main/java/org/jeasy/random/api/Randomizer.java) interface
  and makes it easy to exclude some fields from the object graph using a `java.util.function.Predicate`:
 
 ```java
 EasyRandomParameters parameters = new EasyRandomParameters()
    .randomize(String.class, () -> "foo")
    .excludeField(named("age").and(ofType(Integer.class)).and(inClass(Person.class)))
-   // set other parameters
-   .build();
+   // set other parameters;
 
 EasyRandom easyRandom = new EasyRandom(parameters);
 Person person = easyRandom.nextObject(Person.class);
@@ -59,9 +58,9 @@ In the previous example, Easy Random will:
 * Set all fields of type `String` to `foo` (using the `Randomizer` defined as a lambda expression)
 * Exclude any field named `age` of type `Integer` in class `Person`.
 
-The static methods `named`, `ofType` and `inClass` are defined in [`org.jeasy.random.FieldPredicates`](https://github.com/j-easy/easy-random/blob/master/easy-random-core/src/main/java/org/jeasy/random/FieldPredicates.java) 
+The static methods `named`, `ofType` and `inClass` are defined in [`org.jeasy.random.FieldPredicates`](https://github.com/j-easy/easy-random/blob/main/src/main/java/org/jeasy/random/FieldPredicates.java)
 which provides common predicates you can use in combination to define exactly which fields to exclude.
-A similar class called [`TypePredicates`](https://github.com/j-easy/easy-random/blob/master/easy-random-core/src/main/java/org/jeasy/random/TypePredicates.java) can be used to define which types to exclude from the object graph.
+A similar class called [`TypePredicates`](https://github.com/j-easy/easy-random/blob/main/src/main/java/org/jeasy/random/TypePredicates.java) can be used to define which types to exclude from the object graph.
 You can of course use your own `java.util.function.Predicate` in combination with those predefined predicates. 
 
 # Why Easy Random ?

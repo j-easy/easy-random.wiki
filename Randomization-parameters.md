@@ -86,6 +86,13 @@ public class Bean {
 If you randomize an instance of this `Bean` class, the `strings` field will be empty, and the `integers` fields will be equal to the list containing 1, 2 and 3.
 If you want to override this default initialization and randomize these fields, you need to set the `overrideDefaultInitialization` parameter.
 
+You can also select only the initialized fields that should be randomized. For example, this keeps initialized values of other types while populating initialized collections:
+
+```java
+EasyRandomParameters parameters = new EasyRandomParameters()
+   .overrideDefaultInitialization(field -> Collection.class.isAssignableFrom(field.getType()));
+```
+
 #### Object pool size
 
 When a type declares a field of the same type, Easy Random will not be able to generate a random object graph due to infinite recursion. Here is an example:
